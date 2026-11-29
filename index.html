@@ -188,39 +188,38 @@ button:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
 #souffle i{background:#2fcf6a}
 .hd{flex-direction:row-reverse;align-items:flex-start;gap:8px}
 .btnsH{flex-direction:column;gap:8px}
-#bTel,#bPause{position:relative;width:44px;height:44px;border-radius:50%;padding:0;font-size:0;border:2px solid rgba(255,255,255,.3);background:rgba(14,18,22,.72) center/60% no-repeat;cursor:pointer;pointer-events:auto}
-#bPause{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%224%22%20height%3D%2214%22%20rx%3D%221%22%20fill%3D%22white%22/%3E%3Crect%20x%3D%2214%22%20y%3D%225%22%20width%3D%224%22%20height%3D%2214%22%20rx%3D%221%22%20fill%3D%22white%22/%3E%3C/svg%3E")}#bTel{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%227%22%20y%3D%222.5%22%20width%3D%2210%22%20height%3D%2219%22%20rx%3D%222.5%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M10.5%2018.5h3%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E")}
-#bTel.notif{background-color:rgba(14,18,22,.72)}
 #bTel.notif::after{content:attr(data-n);position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 4px;box-sizing:border-box;border-radius:10px;background:#ff2d2d;color:#fff;font:800 11px/19px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px rgba(0,0,0,.4);animation:pulse 1.2s ease-in-out infinite}
 .coin #mini{width:136px;height:136px}
 @media (max-height:520px),(max-width:700px){.coin #mini{width:104px;height:104px}#quartier{display:none}.jauges .barre{width:120px;height:7px}.etatJ .val{font-size:16px}}
-#manche{width:132px;height:132px;left:max(26px,env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));background:rgba(20,24,28,.42);border:2px solid rgba(255,255,255,.32)}
-#manche i{width:54px;height:54px;margin:-27px;background:#f7d038;box-shadow:0 3px 10px rgba(0,0,0,.45)}
-.pads{display:block;width:280px;height:250px;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px))}
-.pads button,.pads .saut{position:absolute;width:62px;height:62px;border-radius:50%;font-size:0;color:transparent;border:2px solid rgba(255,255,255,.28);background:rgba(20,24,28,.58) center/56% no-repeat;grid-column:auto}
-.pads button.on{background-color:rgba(47,207,106,.6)}
-#bFrappe{right:80px;bottom:8px;width:86px;height:86px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M6.5%2011V8.6a1.6%201.6%200%20013.2%200V7.4a1.6%201.6%200%20013.2%200v.4a1.6%201.6%200%20013.2%200v.8a1.6%201.6%200%20013.2%200V14a6.5%206.5%200%2001-6.5%206.5h-1.4A6.2%206.2%200%20015%2014.3V12.6a1.6%201.6%200%20011.5-1.6z%22%20fill%3D%22white%22/%3E%3C/svg%3E")}#bFrappe.arme{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M2.5%208.5h16l2.5%202v2.5h-7l-1.5%202.2h-3.2L8%2020H4.4l1.3-6.8H2.5z%22%20fill%3D%22white%22/%3E%3C/svg%3E")}
-#bSaut{right:0;bottom:16px;width:70px;height:70px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%224%22%20r%3D%222.2%22%20fill%3D%22white%22/%3E%3Cpath%20d%3D%22M12%207.5v7M12%209.5L7%206M12%209.5l5-3.5M12%2014.5l-3.5%206M12%2014.5l3.5%206%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E")}
-#bCourse{right:6px;bottom:100px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%224%22%20r%3D%222.2%22%20fill%3D%22white%22/%3E%3Cpath%20d%3D%22M8%209.5l4.5-2%203%203%203.5%201M12.5%207.5L10%2014l4%203-1%204.5M10%2014l-3.5%204.5H3.5%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E")}
-#bDiscret{right:82px;bottom:108px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%225%22%20r%3D%222.2%22%20fill%3D%22white%22/%3E%3Cpath%20d%3D%22M10%208.5l2.5%205.5h4.5l1%205M12.5%2014L8%2016v4.5M10.5%209.5l5-1%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E")}
-#bEsq{right:180px;bottom:12px;width:54px;height:54px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%2017c2.5-7%2013.5-7%2016%200M16.5%2013.5l3.5%203.5-4.5%201.5%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E")}
-#bArme{right:18px;bottom:180px;width:52px;height:52px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M2.5%208.5h16l2.5%202v2.5h-7l-1.5%202.2h-3.2L8%2020H4.4l1.3-6.8H2.5z%22%20fill%3D%22white%22/%3E%3C/svg%3E")}
-#volant .vg{display:none}
-#volant .vd{display:block;width:300px;height:260px;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
-#volant .vd button{position:absolute;width:58px;height:58px;border-radius:50%;padding:0;font-size:9.5px;line-height:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;box-sizing:border-box;
-  border:2px solid rgba(255,255,255,.28);background:rgba(20,24,28,.58) center 38%/46% no-repeat;color:#fff;font-weight:700;order:0}
-#volant .vd button.on{background-color:rgba(47,207,106,.6)}
-#vAv{right:0;bottom:22px;width:72px!important;height:100px!important;border-radius:18px!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%2210%22%20height%3D%2218%22%20rx%3D%222.5%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M10%206.5v11M14%206.5v11%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E")!important}
-#vFr{right:80px;bottom:22px;width:72px!important;height:100px!important;border-radius:18px!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%2216%22%20height%3D%2215%22%20rx%3D%222.5%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M7%209h10M7%2012.5h10M7%2016h10%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E")!important}
-#vAr{right:160px;bottom:22px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%204v14M6%2012l6%206%206-6%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E")!important}
-#vMo{right:80px;bottom:76px;width:72px!important;height:46px!important;border-radius:14px!important;background-image:none!important;align-items:center!important;padding:0!important;font-size:12px!important}
-#vDe{right:80px;bottom:22px;width:72px!important;height:46px!important;border-radius:14px!important;background-image:none!important;align-items:center!important;padding:0!important;font-size:12px!important}
-#vSo{right:8px;bottom:136px;width:64px!important;height:64px!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3.5%2016.5v-4l2.2-5.5h12.6l2.2%205.5v4zM4%2012.5h16%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%227.5%22%20cy%3D%2217%22%20r%3D%221.8%22%20fill%3D%22white%22/%3E%3Ccircle%20cx%3D%2216.5%22%20cy%3D%2217%22%20r%3D%221.8%22%20fill%3D%22white%22/%3E%3C/svg%3E")!important}
-#vTir{right:86px;bottom:136px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M2.5%208.5h16l2.5%202v2.5h-7l-1.5%202.2h-3.2L8%2020H4.4l1.3-6.8H2.5z%22%20fill%3D%22white%22/%3E%3C/svg%3E")!important}
-#vKl{right:160px;bottom:96px;width:50px!important;height:50px!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%2010h4l8-4.5v13L7%2014H3z%22%20fill%3D%22white%22/%3E%3Cpath%20d%3D%22M18%209a4%204%200%20010%206%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E")!important;font-size:0!important}
-#vRad{right:226px;bottom:22px;width:46px!important;height:46px!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M9%2018V6l10-2v12%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%2218%22%20r%3D%222.6%22%20fill%3D%22white%22/%3E%3Ccircle%20cx%3D%2216.5%22%20cy%3D%2216%22%20r%3D%222.6%22%20fill%3D%22white%22/%3E%3C/svg%3E")!important;font-size:0!important}
-#vNit{right:226px;bottom:78px;width:46px!important;height:46px!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202.5c1%204%205%205.5%205%2010.5a5%205%200%2001-10%200c0-2.5%201.5-4%202.5-5%200%202%201%203%202%203%200-3-1-5.5.5-8.5z%22%20fill%3D%22white%22/%3E%3C/svg%3E")!important;font-size:0!important}
-#vTaxi{right:160px;bottom:156px;width:58px!important;height:58px!important;background-image:none!important;align-items:center!important;padding:0!important;font-size:11px!important;background-color:rgba(247,208,56,.85)!important;color:#1b1a10!important}
+/* ===== v28 : commandes en texte, compactes ; grandes flèches discrètes en véhicule ===== */
+#bTel,#bPause{position:relative;min-width:54px;height:34px;padding:0 11px;border-radius:17px;font:700 12px/1 var(--titre)!important;letter-spacing:.02em;color:#fff!important;border:1.5px solid rgba(255,255,255,.32);background:rgba(14,18,22,.62);cursor:pointer;pointer-events:auto;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#bTel.notif{background:rgba(14,18,22,.62)}
+#manche{width:122px;height:122px;left:max(22px,env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));background:rgba(20,24,28,.32);border:2px solid rgba(255,255,255,.28)}
+#manche i{width:50px;height:50px;margin:-25px;background:rgba(247,208,56,.9);box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.pads{display:block;width:250px;height:150px;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.pads button{position:absolute;pointer-events:auto;box-sizing:border-box;padding:0 8px;font:700 12px/1 var(--titre);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.65);border:1.5px solid rgba(255,255,255,.32);background:rgba(14,18,22,.5);border-radius:18px;width:76px;height:36px;grid-column:auto}
+.pads button.on{background:rgba(47,207,106,.6)}
+#bCourse{display:none}
+#bSaut{right:0;bottom:10px;width:74px;height:74px;border-radius:50%;font-size:14px;background:rgba(247,208,56,.55);border-color:rgba(255,255,255,.5)}
+#bFrappe{right:82px;bottom:4px;width:66px;height:66px;border-radius:50%;font-size:12.5px;background:rgba(229,72,77,.45)}
+#bFrappe.arme{background:rgba(229,72,77,.65)}
+#bEsq{right:156px;bottom:8px}
+#bDiscret{right:0;bottom:94px}
+#bArme{right:82px;bottom:80px;width:66px}
+#volant .vg{display:flex;position:absolute;left:max(18px,env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));gap:14px}
+#volant .vd{display:block;position:absolute;width:270px;height:190px;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+#volant .vg button{width:82px;height:82px;border-radius:22px;font:400 34px/1 system-ui,sans-serif;color:rgba(255,255,255,.92);background:rgba(14,18,22,.3);border:2px solid rgba(255,255,255,.42);text-shadow:0 2px 4px rgba(0,0,0,.5);padding:0}
+#volant .vd button{position:absolute;box-sizing:border-box;padding:0 8px;width:74px;height:34px;border-radius:17px;font:700 12px/1 var(--titre);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.65);border:1.5px solid rgba(255,255,255,.32);background:rgba(14,18,22,.5);display:block;order:0}
+#volant .vd #vAv,#volant .vd #vAr{width:82px;height:82px;border-radius:22px;font:400 34px/1 system-ui,sans-serif;color:rgba(255,255,255,.92);background:rgba(14,18,22,.3);border:2px solid rgba(255,255,255,.42);padding:0}
+#volant .vg button.on,#volant .vd #vAv.on,#volant .vd #vAr.on{background:rgba(247,208,56,.45)}
+#vAv{right:0;bottom:92px}#vAr{right:0;bottom:2px}#vFr{display:none!important}
+#vSo{right:92px;bottom:2px}#vKl{right:92px;bottom:44px}#vRad{right:92px;bottom:86px}#vNit{right:92px;bottom:128px}
+#vTir{right:174px;bottom:2px;background:rgba(229,72,77,.55)!important}#vTaxi{right:174px;bottom:44px;background:rgba(247,208,56,.7)!important;color:#1b1a10!important;text-shadow:none!important}
+#vMo{right:174px;bottom:128px;background:rgba(47,207,106,.55)!important}#vDe{right:174px;bottom:86px;background:rgba(58,117,196,.6)!important}
+@media (max-height:430px){#manche{width:106px;height:106px}#manche i{width:44px;height:44px;margin:-22px}
+  #bSaut{width:64px;height:64px}#bFrappe{width:58px;height:58px;right:72px}#bArme{right:72px;bottom:70px;width:58px}#bDiscret{bottom:82px}#bEsq{right:136px}
+  .pads button,#volant .vd button{height:32px;font-size:11px}#bTel,#bPause{height:30px;font-size:11px}
+  #volant .vg button,#volant .vd #vAv,#volant .vd #vAr{width:70px;height:70px;font-size:28px}#vAv{bottom:78px}#vSo,#vKl,#vRad,#vNit{right:80px}#vKl{bottom:40px}#vRad{bottom:78px}#vNit{bottom:116px}#vTir,#vTaxi,#vMo,#vDe{right:158px}#vTaxi{bottom:40px}#vDe{bottom:78px}#vMo{bottom:116px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0c1a22">
@@ -282,7 +281,7 @@ button:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
 
 <div id="teaser" hidden><div class="tBande"></div><div class="tBande bas"></div><div id="tFlash"></div>
   <div id="tTexte"><div id="tMot"></div><div id="tSous"></div></div>
-  <div id="tTitre" hidden><div id="tLogo"></div><h2>LES TOITS DE MBOLO</h2><p>Saute. Roule. Fuis. Tire. Mbolo t'attend.</p><div class="tCont">Touchez l'écran pour continuer</div></div>
+  <div id="tTitre" hidden><div id="tLogo"></div><h2>LES TOITS DE MBOLO</h2><p>Des toits, une ville, une histoire. Mbolo t'attend.</p><div class="tCont">Touchez l'écran pour continuer</div></div>
   <div class="tBtns"><button id="tSon" type="button">🔇 Activer le son</button><button id="tPasser" type="button">Passer ›</button></div></div>
 <div class="voile" id="accueil">
   <div class="fiche">
@@ -5447,7 +5446,7 @@ function etatFeu(g,axe){const t=(tt+g*FEUX.T/2)%FEUX.T,ph=t<9.5?0:t<12?1:t<21.5?
 const cacheFeu=new Map(),GRANDS_C=new Set(['4,0','8,4','12,-4','16,0','4,12','8,-8','4,84','8,84','4,-80','8,-80','88,24']); // une dizaine de grands carrefours seulement
 // seulement aux grands carrefours : croisement de deux avenues à quatre branches, dans les quartiers denses
 function feu(i,j){const k=i*4096+j;let v=cacheFeu.get(k);if(v===undefined){v=false;if(GRANDS_C.has(i+','+j)&&noeudUrbain(i,j)&&(AVv(i,j-4)||AVv(i,j-3))&&(AVh(j,i-4)||AVh(j,i-3))){let n=0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(noeudAuto(i+a,j+b))n++;v=n===4}cacheFeu.set(k,v)}return v}
-function majFeux(){for(let g=0;g<2;g++)for(let a=0;a<2;a++){const e=etatFeu(g,a);for(let c=0;c<3;c++)MF[g][a][c].color.setHex(FEU_C[c][c===e?0:1])}}
+function majFeuxSignal(){for(let g=0;g<2;g++)for(let a=0;a<2;a++){const e=etatFeu(g,a);for(let c=0;c<3;c++)MF[g][a][c].color.setHex(FEU_C[c][c===e?0:1])}}
 function poteauFeu(x,z,i,j){const g=(i+j)&1;tube(x,1.9,z,.07,.09,3.8,M.cuve,6);cube(x,3.6,z,.36,1.1,.36,M.cuve);
   for(let c=0;c<3;c++){const y=3.95-c*.34;for(const s of[-1,1]){cube(x+s*.185,y,z,.03,.23,.23,MF[g][0][c]);cube(x,y,z+s*.185,.23,.23,.03,MF[g][1][c])}}}
 function poteauxLot(gi,gj,P){if(loin)return;P=P||padLot(gi,gj);if(feu(gi+3,gj+3))poteauFeu(P.x0+1.3,P.z0+.45,gi+3,gj+3);if(feu(gi+4,gj+4))poteauFeu(P.x1-1.3,P.z1-.45,gi+4,gj+4)}
@@ -5465,7 +5464,7 @@ function majGarees(dt){if((parkT-=dt)>0||!PARKS)return;parkT=.5;const R1=95,R2=1
   for(const P of proches){if(P.c||!voulu.has(P)||P.d<30)continue;let c=GAREES.find(q=>!q.spot&&q!==auto&&q.etat==='gare'&&Math.hypot(q.x-J.x,q.z-J.z)>R2);
     if(!c){const q=GAREES.find(q=>q.spot&&q!==auto&&!voulu.has(q.spot)&&Math.hypot(q.x-J.x,q.z-J.z)>60);if(q){q.spot.c=null;q.spot=null;c=q}}if(!c)break;
     Object.assign(c,{x:P.x,z:P.z,y:0,ang:P.ang,v:0,dg:0,feu:0,detruit:false,etat:'gare',spot:P});P.c=c;c.g.visible=true;poserAuto(c)}}
-function majAutos(dt){PHARE.opacity=nuit*.8;majFeux();majGarees(dt);
+function majAutos(dt){PHARE.opacity=nuit*.8;majFeuxSignal();majGarees(dt);
   for(const c of autos){
     if(c.etat==='joueur'){poserAuto(c);continue}
     if(c.etat==='epave'||c.etat==='secours'||c.etat==='mission')continue;
@@ -5502,17 +5501,17 @@ const cmd={g:0,d:0,av:0,ar:0,fr:0,mo:0,de:0};
 [['vG','g'],['vD','d'],['vAv','av'],['vAr','ar'],['vFr','fr'],['vMo','mo'],['vDe','de']].forEach(([id,k])=>{const b=$(id),off=()=>{cmd[k]=0;b.classList.remove('on')};b.addEventListener('pointerdown',e=>{e.preventDefault();cmd[k]=1;b.classList.add('on')});for(const n of['pointerup','pointercancel','pointerleave'])b.addEventListener(n,off)});
 $('vSo').addEventListener('click',()=>action());
 let razManche=()=>{manche.x=manche.y=0};
-function modeTactile(){razManche();const v=!!auto,a=!!(auto&&auto.air);if(typeof majTaxiBtn==='function')majTaxiBtn();if(typeof arme==='function'){$('bFrappe').textContent=arme()?'Tirer':'Frapper';$('bFrappe').classList.toggle('arme',!!arme());$('vTir').hidden=!(v&&arme()&&!a)}$('manche').hidden=false;document.querySelector('.pads').hidden=v;$('volant').hidden=!v;$('vMo').hidden=$('vDe').hidden=!a;$('vFr').hidden=a;
-  $('vAv').textContent=a?(auto.type==='helico'?'Avancer':'Gaz +'):'Accélérer';$('vFr').textContent='Freiner';$('vAr').textContent=a?(auto.type==='helico'?'Reculer':'Gaz −'):'Reculer';$('vSo').textContent=a?'Sauter':'Descendre';for(const k in cmd)cmd[k]=0}
+function modeTactile(){razManche();const v=!!auto,a=!!(auto&&auto.air);if(typeof majTaxiBtn==='function')majTaxiBtn();if(typeof arme==='function'){$('bFrappe').textContent=arme()?'Tirer':'Frapper';$('bFrappe').classList.toggle('arme',!!arme());$('vTir').hidden=!(v&&arme()&&!a)}$('manche').hidden=v;document.querySelector('.pads').hidden=v;$('volant').hidden=!v;$('vMo').hidden=$('vDe').hidden=!a;$('vFr').hidden=a;
+  $('vAv').textContent='▲';$('vAr').textContent='▼';$('vG').textContent='◀';$('vD').textContent='▶';$('vAv').setAttribute('aria-label',a?'Gaz plus':'Avancer');$('vAr').setAttribute('aria-label',a?'Gaz moins':'Freiner, puis reculer');$('vSo').textContent=a?'Sauter':'Sortir';$('vKl').textContent='Klaxon';$('vRad').textContent='Radio';$('vNit').textContent='Nitro';$('vTir').textContent='Tirer';for(const k in cmd)cmd[k]=0}
 function monter(c){const vole=c.etat==='ia'&&!c.fixe&&!c.police&&!c.air&&!c.mer;auto=c;if(vole)try{ejecterChauffeur(c)}catch(_){}c.lache=undefined;if(!c.depart&&!c.base)c.depart={x:c.x,z:c.z,y:c.y||0,ang:c.ang||0};c.etat='joueur';c.v=Math.min(c.v,2);if(joueur)joueur.g.visible=!!(c.mer||c.deux);J.nage=false;J.para=false;J.grimpe=false;J.vx=J.vz=J.vy=0;J.discret=false;bip(180,.15,'square',.05);
-  modeTactile();dire(c.mer?(TACTILE?'À la barre : joystick pour virer, Accélérer, Reculer.':'À la barre : ZQSD pour naviguer, Espace pour ralentir, E pour quitter le bateau.'):c.deux?(TACTILE?'En selle : joystick pour diriger, Accélérer, Freiner.':'En selle : ZQSD pour rouler, Espace pour freiner, E pour descendre.'):c.air?(TACTILE?'Aux commandes : gaz, joystick pour virer, Monter, Descendre.':(c.type==='helico'?'Hélicoptère : ZQSD pour avancer et tourner, Espace monter, C descendre, E sauter.':'Avion : Z accélérer, S ralentir, Q/D virer, Espace monter (après la prise de vitesse), C descendre, E sauter.')):TACTILE?'Au volant : joystick pour diriger, Accélérer, Freiner, Reculer.':'Au volant : ZQSD pour conduire, Espace pour freiner, E pour sortir.',false,6)}
+  modeTactile();dire(c.mer?(TACTILE?'À la barre : flèches ◀ ▶ pour virer, ▲ avancer, ▼ reculer.':'À la barre : ZQSD pour naviguer, Espace pour ralentir, E pour quitter le bateau.'):c.deux?(TACTILE?'En selle : flèches ◀ ▶ pour diriger, ▲ accélérer, ▼ freiner.':'En selle : ZQSD pour rouler, Espace pour freiner, E pour descendre.'):c.air?(TACTILE?'Aux commandes : ▲ ▼ pour les gaz, ◀ ▶ pour virer, Monter, Descendre.':(c.type==='helico'?'Hélicoptère : ZQSD pour avancer et tourner, Espace monter, C descendre, E sauter.':'Avion : Z accélérer, S ralentir, Q/D virer, Espace monter (après la prise de vitesse), C descendre, E sauter.')):TACTILE?'Au volant : flèches ◀ ▶ pour diriger, ▲ avancer, ▼ freiner puis reculer.':'Au volant : ZQSD pour conduire, Espace pour freiner, E pour sortir.',false,6)}
 function sortir(force){const c=auto;if(!c)return;if(!force&&Math.abs(c.v)>4&&!(c.air&&c.y-appui(c.x,c.z,c.y,1.6)>12)){dire(c.air?'Posez-vous ou prenez de la hauteur avant de sauter.':'Ralentissez avant de sortir.',true,2);return}
   if(c.mer){quitterBateau(c);return}
   const rx=Math.cos(c.ang),rz=-Math.sin(c.ang);let s=1;if(bloque(c.x+rx*1.7,c.z+rz*1.7,c.y,.35)>=0)s=-1;
   J.x=c.x+rx*1.7*s;J.z=c.z+rz*1.7*s;J.y=c.y;J.vy=0;J.ang=c.ang;c.v=0;c.etat='gare';c.lache=tt;auto=null;if(joueur){joueur.g.visible=true;joueur.g.rotation.z=0}modeTactile()}
 function majConduite(dt){const c=auto;if(c.air){majVol(dt,c);return}if(c.mer){majBateau(dt,c);return}const vm=c.vm||25,ac=c.ac||8.5,tr=c.tr||1.9;
   let ix=(touche.KeyD||touche.ArrowRight?1:0)-(touche.KeyA||touche.ArrowLeft?1:0)+manche.x+cmd.d-cmd.g+gp.x,iz=(touche.KeyW||touche.ArrowUp?1:0)-(touche.KeyS||touche.ArrowDown?1:0)-manche.y+cmd.av-cmd.ar+gp.av-gp.ar;ix=clamp(ix,-1,1);iz=clamp(iz,-1,1);
-  if(iz>.1)c.v+=(c.v<0?18:ac)*iz*dt;else if(iz<-.1)c.v+=(c.v>0?20:6)*iz*dt;else c.v-=Math.sign(c.v)*Math.min(Math.abs(c.v),2.4*dt);
+  if(iz>.1){if(c.v<0)c.v=0;c.v+=ac*iz*dt}else if(iz<-.1)c.v+=(c.v>0?20:6)*iz*dt;else c.v-=Math.sign(c.v)*Math.min(Math.abs(c.v),2.4*dt);
   if(touche.Space||saut||cmd.fr||gp.mo>.5)c.v-=Math.sign(c.v)*Math.min(Math.abs(c.v),28*dt);saut=false;
   {const fx=Math.sin(c.ang)*2,fz=Math.cos(c.ang)*2,pe=(Hs(c.x+fx,c.z+fz)-Hs(c.x-fx,c.z-fz))/4;c.v-=pe*9.8*dt*(c.type==='velo'?.9:.5)} // la pente freine en montée, pousse en descente
   c.v=clamp(c.v,c.type==='velo'?-1.5:-7,vm);
@@ -5861,7 +5860,7 @@ function majBateaux(dt){for(const b of bateaux){if(b!==auto){
   b.g.visible=Math.hypot(b.x-camera.position.x,b.z-camera.position.z)<620;if(b.g.visible)poserBateau(b)}}
 function majBateau(dt,c){
   const ix=clamp((touche.KeyD||touche.ArrowRight?1:0)-(touche.KeyA||touche.ArrowLeft?1:0)+manche.x+cmd.d-cmd.g+gp.x,-1,1),iz=clamp((touche.KeyW||touche.ArrowUp?1:0)-(touche.KeyS||touche.ArrowDown?1:0)-manche.y+cmd.av-cmd.ar+gp.av-gp.ar,-1,1);
-  if(iz>.1)c.v+=c.ac*iz*dt;else if(iz<-.1)c.v+=c.ac*1.3*iz*dt;else c.v-=Math.sign(c.v)*Math.min(Math.abs(c.v),1.4*dt);
+  if(iz>.1){if(c.v<0)c.v=0;c.v+=c.ac*iz*dt}else if(iz<-.1)c.v+=c.ac*1.3*iz*dt;else c.v-=Math.sign(c.v)*Math.min(Math.abs(c.v),1.4*dt);
   if(touche.Space||saut||cmd.fr||gp.mo>.5)c.v-=Math.sign(c.v)*Math.min(Math.abs(c.v),9*dt);saut=false;
   c.v=clamp(c.v,-3,c.vmax);c.ang-=ix*clamp(c.v/3.5,-1,1)*c.tr*dt;
   const s=Math.sin(c.ang),k=Math.cos(c.ang),nx=c.x+s*c.v*dt,nz=c.z+k*c.v*dt,av=(c.v<0?-1:1)*c.r;
@@ -5914,7 +5913,7 @@ function posterGardes(o){const i=Math.floor(o.x/PAS+3.5),j=Math.floor(o.z/PAS+3.
 function retirerGardes(){for(const s of gardes){const k=soldats.indexOf(s);if(k>=0)soldats.splice(k,1);s.x=0;s.z=1e6;s.etat='ronde';s.m.position.set(0,0,1e6);s.m.visible=false}}
 
 /* ---------- commandes ---------- */
-const touche={};let lacet=2.4,tangage=.3,saut=false,course=false;
+const touche={};let lacet=2.4,tangage=.3,saut=false,course=true; // v28 : Calvine court par défaut (Maj pour marcher au clavier)
 const manche={x:0,y:0};
 const J={x:0,y:0,z:0,vx:0,vz:0,vy:0,ang:0,sol:true,grimpe:false,souffle:100,discret:false,r:.35,air:0,pG:0};
 addEventListener('keydown',e=>{if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault();
@@ -6031,7 +6030,7 @@ function majJoueur(dt){
   let ix=(touche.KeyD||touche.ArrowRight?1:0)-(touche.KeyA||touche.ArrowLeft?1:0)+manche.x+gp.x;
   let iz=(touche.KeyW||touche.ArrowUp?1:0)-(touche.KeyS||touche.ArrowDown?1:0)-manche.y-gp.y;
   const l=Math.hypot(ix,iz);if(l>1){ix/=l;iz/=l}
-  const bouge=l>.15, court=(touche.ShiftLeft||touche.ShiftRight||course||gp.course)&&!J.discret;
+  const bouge=l>.15, court=!(touche.ShiftLeft||touche.ShiftRight)&&!J.discret;
   const v=(J.nage?(court&&J.souffle>0?3.7:2.3):J.para?6.5:J.discret?2:court?8.6:4.6)*(arsenal.visee?.5:1);
   const fx=-Math.sin(lacet),fz=-Math.cos(lacet),rx=Math.cos(lacet),rz=-Math.sin(lacet);
   const cx=(fx*iz+rx*ix)*v,cz=(fz*iz+rz*ix)*v,k=Math.min(1,dt*(J.sol?9:3.5));
@@ -6731,7 +6730,7 @@ function tirPNJ(sx,sy,sz,A,d,precis){ // un PNJ tire sur Calvine : probabilité 
   const vit=Math.hypot(J.vx,J.vz),p=clamp((.62-d/(A.port*1.25)-(vit>5?.2:vit>2?.08:0)-(J.discret?.06:0)+(A.plombs&&d<9?.25:0))*precis,.05,.85);
   const tx=J.x+(Math.random()-.5)*(Math.random()<p?.2:3),ty=J.y+1.1+(Math.random()-.5)*.8,tz=J.z+(Math.random()-.5)*(Math.random()<p?.2:3);
   tracante(sx,sy,sz,tx,ty,tz);effet(LUEUR_TIR,sx,sy,sz,.7,.05,0,true);detonation(A.son[0],A.son[1]*3,.16,sx,sz);
-  if(Math.random()<p){if(auto&&!auto.mer){degatsVehicule(auto,1);if(Math.random()<.12)blesser(4,true)}else blesser(A.dg*(A.plombs?.45:.32)*.5,true)}}
+  if(Math.random()<p*(mission?.7:1)){if(auto&&!auto.mer){degatsVehicule(auto,mission?.6:1);if(Math.random()<.12)blesser(4,true)}else blesser(A.dg*(A.plombs?.45:.32)*.5*(mission?.6:1),true)}}
 function majEnnemis(dt){const n=ennemis.length;for(let i=0;i<n;i++){const e=ennemis[i];if(!e.actif)continue;
   if(e.mort){e.tm-=dt;e.m.rotation.x=lerp(e.m.rotation.x,-PI/2,Math.min(1,dt*6));e.m.position.set(e.x,e.y+.28,e.z);if(e.arme3)e.arme3.visible=false;vivre(e,dt,'repos',0);if(e.tm<=0&&Math.hypot(e.x-J.x,e.z-J.z)>40)retirerEnnemi(e);continue}
   if(e.choc>0)e.choc-=dt;if((e.dg=(e.dg||0)+1)%20===0)degager(e);const dx=J.x-e.x,dz=J.z-e.z,d=Math.hypot(dx,dz)||1,A=ARMES[e.arme]||ARMES.pistolet;let v=0,mode='repos',pitch=0;
@@ -6977,7 +6976,7 @@ const ETP={
       if(E.fuite&&v.some(e=>e.cible&&Math.hypot(e.x-E.fuite.x,e.z-E.fuite.z)<4))return'La cible s\'est enfuie.'}},
   vagues:{debut(st,E){st.v=0;st.g=spawnGroupe(E.vagues[0],'v'+mission.k);for(const e of st.g)e.etat='combat';if(E.allie){st.a=pnj(E.allie.nom,E.allie.g,E.allie.o,E.allie.p);if(st.a){st.a.pv=E.allie.pv||100;st.a.pvMax=st.a.pv;st.a.fixe=true}}},
     maj(st,E,dt){if(st.a){for(const e of st.g)if(e.actif&&!e.mort&&Math.hypot(e.x-st.a.x,e.z-st.a.z)<26)st.a.pv-=dt*(E.allie.dps||1.6);if(st.a.pv<=0||st.a.mort)return E.allie.nom+' a été tué.';$('jauge').hidden=false;$('jauge').firstElementChild.style.width=Math.max(0,st.a.pv/st.a.pvMax*100)+'%'}
-      if(proches2(st.g).length)return;st.pause=(st.pause||0)+dt;if(st.pause<2)return;st.pause=0;st.v++;if(st.v>=E.vagues.length)return true;dire('Nouvelle vague : '+(st.v+1)+' / '+E.vagues.length,true,2.5);st.g=spawnGroupe(E.vagues[st.v],'v'+mission.k+st.v);for(const e of st.g)e.etat='combat'}},
+      if(proches2(st.g).length)return;st.pause=(st.pause||0)+dt;if(st.pause<2)return;st.pause=0;st.v++;if(st.v>=Math.min(E.vagues.length,2))return true;dire('Nouvelle vague : '+(st.v+1)+' / '+Math.min(E.vagues.length,2),true,2.5);st.g=spawnGroupe(E.vagues[st.v],'v'+mission.k+st.v);for(const e of st.g)e.etat='combat'}},
   poursuite:{debut(st,E){const V=E.veh,c=prendreAuto(V.type||'berline',V.p,V.ang||0);st.c=c;if(!c)return;c.fuyard=true;c.stopDg=E.but==='arreter'?(E.dg||4):99;marqueurs.push(c);st.loin=0;st.cd=2;
       if(E.but==='detruire'){c.dg=Math.max(c.dg||0,2);const A=ARMES[arsenal.act];if(!arme()||A.lance){const k=ORDRE.find(k=>k!=='poing'&&arsenal.poss[k]&&!ARMES[k].lance&&((arsenal.mun[k]||0)+(arsenal.charg[k]||0))>0);if(k)choisirArme(k);else{donnerArme('pistolet',48);choisirArme('pistolet')}}
         if(typeof modeTactile==='function')modeTactile();setTimeout(()=>dire('Tirez sur le SUV depuis votre voiture : bouton Tirer (clic gauche ou J, □ à la manette). La visée est automatique.',false,6),400)}},
@@ -7034,14 +7033,14 @@ const ETP={
         st.c={x,y,z,r:.5,pv:1,vie:1.9-Math.min(.8,st.n*.04),m,mv:st.n>8&&Math.random()<.5?(Math.random()<.5?-2:2):0};CIBLES.push(st.c);st.n++}}
       if(st.fin<=0){const t=st.touche,med=t>=18?3:t>=13?2:t>=8?1:0;mission.gainBonus=[0,2000,4000,8000][med];if(!med)return'Seulement '+t+' cibles touchées : il en faut au moins 8.';dire(t+' cibles touchées · médaille '+['','de bronze',"d'argent","d'or"][med],false,4);prog.rec['m_'+E.ville]=Math.max(prog.rec['m_'+E.ville]||0,med);return true}}},
   choix:{debut(st,E){setTimeout(()=>menuChoix(E.titre,E.texte,E.opts.map(o=>({t:o.t,fn(){prog.drap[E.cle]=o.v;st.ok=true;if(o.dit)dire(o.dit,false,4)}})),false),300)},maj(st){return st.ok}},
-  cine:{debut(st,E){const t=E.p||{x:J.x,z:J.z};setTimeout(()=>jouerCine(E.lignes.map(([qui,txt],k)=>O([t.x,1.4,t.z],(E.r||8)+k*2,E.h||3,.3+k*.7,.8+k*.7,dureeTxt(txt),qui,txt)),()=>{st.ok=true}),50)},maj(st){return st.ok}},
+  cine:{debut(st,E){const t=E.p||{x:J.x,z:J.z};if(E.invites)for(const q of E.invites)try{const e=pnj(q.nom,q.g,q.o,q.p,q.ang);if(e&&e.signe)e.signe.visible=false}catch(_){}setTimeout(()=>jouerCine(E.lignes.map(([qui,txt],k)=>O([t.x,1.4,t.z],(E.r||8)+k*2,E.h||3,.3+k*.7,.8+k*.7,dureeTxt(txt),qui,txt)),()=>{st.ok=true}),50)},maj(st){return st.ok}},
   voler:{debut(st,E){st.e=pnj(E.nom,E.g,E.o,E.p,E.ang);if(st.e){st.e.rouge.visible=true;st.e.fixe=true}gpsCible=E.p;st.attE={x:E.p.x,z:E.p.z,r:1.8,txt:'Voler '+(E.objet||"l'objet"),fn(){const e=st.e,dos=e?((J.x-e.x)*Math.sin(e.ang)+(J.z-e.z)*Math.cos(e.ang))<0:true;st.attE=null;
       if(Math.random()<(dos?.9:.45)+(J.discret?.1:0)){st.ok=true;bip(880,.08);dire((E.objet||'Objet')+' volé !',false,2.5)}else{dire('Repéré ! Il s\'enfuit, rattrapez-le !',true,3);if(e){e.court=5.3;e.fixe=false}st.fuite=true}}}},
     maj(st,E,dt){if(st.ok){if(st.e){st.e.rouge.visible=false}return true}if(st.fuite&&st.e){const d=Math.hypot(st.e.x-J.x,st.e.z-J.z);gpsCible={x:st.e.x,z:st.e.z};if(d<1.5){st.e.court=0;st.ok=true;dire('Rattrapé ! Vous récupérez '+(E.objet||"l'objet")+'.',false,3)}if(d>90)return'Il vous a échappé.'}}},
   attendre:{maj(st,E){return st.t>(E.s||3)}},
   argent:{maj(st,E){if(argent>=E.somme){argent-=E.somme;majArgent();return true}if(toastT<=0&&st.t%6<.02)dire('Il vous faut '+fcfa(E.somme)+' pour continuer (missions, taxi, contrats).',true,3)}}};
 function majMissionH(dt){if(!mission||!mission.st||etat!=='jeu')return;const st=mission.st,E=st.E;st.t+=dt;if(mission.u!==undefined)mission.u=0;
-  if(E.temps&&!['fuir','stand'].includes(E.t)){const r=E.temps-st.t;if(r<=0){echecMission(E.tempsTxt||'Temps écoulé.');return}}
+  if(E.temps&&!['fuir','stand'].includes(E.t)){const r=E.temps*1.6-st.t;if(r<=0){echecMission(E.tempsTxt||'Temps écoulé.');return}}
   const f=ETP[E.t];if(!f){etapeOK();return}const r=f.maj(st,E,dt);if(r===true)etapeOK();else if(typeof r==='string')echecMission(r)}
 function texteMission(){if(!mission||!mission.st)return'';const st=mission.st,E=st.E,c=gpsCible;let t=E.txt||mission.def.titre;if(c&&E.t!=='stand')t+=' · '+Math.round(Math.hypot(c.x-J.x,c.z-J.z))+' m';if(E.temps)t+=' · '+Math.max(0,Math.ceil(E.temps-st.t))+' s';if(E.t==='cercles')t+=' · cercle '+(st.i+1)+' / '+E.anneaux.length;if(E.t==='course')t+=' · balise '+(st.cp+1)+' / '+st.tot;if(E.t==='stand')t+=' · '+st.touche+' touchées · '+Math.ceil(st.fin)+' s';return t}
 // téléphone
@@ -7080,7 +7079,7 @@ function majActivites(){for(const a of ACTIVITES){const d=Math.hypot(a.don.p.x-J
 const SIGNE_A=(()=>{const[c,g]=toile(64,96);g.fillStyle='#f7d038';g.strokeStyle='#1b1a10';g.lineWidth=6;g.font='bold 80px sans-serif';g.textAlign='center';g.textBaseline='middle';g.strokeText('★',32,50);g.fillText('★',32,50);return new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,fog:false})})();
 /* ---------- les trois grandes histoires après le retour du réseau ---------- */
 // aides de placement : carrefours C_(gi,gj), centres de lots Lt, trottoirs Tr ; groupes d'ennemis
-const Gp=(c,n,arme,tenue,o={})=>Array.from({length:n},(_,k)=>Object.assign({p:{x:c.x+Math.cos(k*2.4)*(2.5+k*.9),z:c.z+Math.sin(k*2.4)*(2.5+k*.9)},arme:Array.isArray(arme)?arme[k%arme.length]:arme,tenue,pv:60},o));
+const Gp=(c,n,arme,tenue,o={})=>Array.from({length:n>1?Math.max(1,Math.round(n*.65)):n},(_,k)=>Object.assign({p:{x:c.x+Math.cos(k*2.4)*(2.5+k*.9),z:c.z+Math.sin(k*2.4)*(2.5+k*.9)},arme:Array.isArray(arme)?arme[k%arme.length]:arme,tenue,pv:45},o)); // v28 : groupes réduits d'un tiers, ennemis moins résistants
 const Cb=(c,o={})=>Object.assign({p:c,arme:'pistolet',tenue:'costume',pv:90,cible:true},o);
 const MAYA={nom:'Maya',g:'v',o:{coiffe:'foulard',cc:0xe07b39}},KEVIN={nom:'Kévin',g:'h',o:{coiffe:'casquette',cc:0x3a75c4}},JUNIOR={nom:'Junior',g:'h',o:{coiffe:'casquette',cc:0xd8452e}},
   AICHA={nom:'Aïcha',g:'v',o:{coiffe:'hijab',cc:0xf2efe6}},MAVO={nom:'Capitaine Mavoungou',g:'c',o:{}},FANT={nom:'Le Fantôme',g:'c',o:{coiffe:'casquette',cc:0x111111}},PAPA={nom:'Papa Ndong',g:'c',o:{coiffe:'kufi',cc:0xf2efe6}};
@@ -7386,8 +7385,24 @@ MI({id:'C17',camp:'C',titre:'Épilogue : une nouvelle vie',lieu:'Plage de Mbolo'
   resume:"La conclusion de l'histoire de Calvine.",sms:"Viens sur la plage. Il faut fêter ça.",
   brief:[['Maya',"Tu te souviens quand tu courais sur les toits pour rallumer une antenne ? Ça paraît loin."],['Junior',"Les Toits, le Cercle, Atlantis… et nous, toujours là."],['Calvine',"Et maintenant, on profite de la ville. Elle est à nous tous."]],
   etapes:[{t:'aller',p:{x:XMER+8,z:-20},r:6,txt:'Profitez d\'une dernière promenade sur la plage'}],
-  fin:[['Fin',"Merci d'avoir joué aux Toits de Mbolo. Un jeu de Dan Calvine Allogho. Le monde reste ouvert : activités, contrats, courses et défis vous attendent."]]});
+  fin:[['Maya',"Au fait… elle t'attend au bord de l'eau. Tu sais de qui je parle. Ne la fais pas patienter, cette fois."],['Calvine',"Je sais. Et j'ai quelque chose à lui demander."]]});
+// ===== MISSION FINALE : le prénom de la bien-aimée reste une surprise jusqu'à la demande en mariage =====
+const WADIAA={nom:'Elle',g:'v',o:{coiffe:'hijab',cc:0xe58fb0,haut:'sepia(1) saturate(3) hue-rotate(290deg) brightness(1.25)'}};
+MI({id:'C18',camp:'C',titre:"Pour toujours",lieu:'Mbolo',gain:20000,don:D(WADIAA,{x:XMER+16,z:46},-PI/2),
+  resume:"Rejoindre celle qui l'attend.",sms:"Je suis sur la plage, près des palmiers. Viens, j'ai quelque chose à te dire. ♥",
+  brief:[['Elle',"Les Toits, le Cercle, les nuits blanches… Tout ça, c'est fini, Calvine ?"],['Calvine',"C'est fini. Et maintenant, il ne me manque qu'une chose."],['Elle',"Laquelle ?"],['Calvine',"Rejoins-moi sur la grande place du centre-ville. Tu verras."]],
+  etapes:[{t:'aller',p:Tr(1,-1),r:5,txt:'Passez chez le bijoutier récupérer les alliances'},
+    {t:'parler',nom:'Elle',g:WADIAA.g,o:WADIAA.o,p:Lt(0,0,3,-7),ang:PI,reste:true,txt:"Rejoignez-la sur la grande place",
+      lignes:[['Calvine',"J'ai couru sur tous les toits de cette ville. Et c'est toujours vers toi que je revenais."],['Calvine',"Wadia'a… veux-tu m'épouser ?"],["Wadia'a","Oui, Calvine. Mille fois oui."]]},
+    {t:'cine',p:Lt(0,0,3,-7),r:7,h:2.4,invites:[{nom:'Maya',g:MAYA.g,o:MAYA.o,p:Lt(0,0,6,-5),ang:-PI/2},{nom:'Junior',g:JUNIOR.g,o:JUNIOR.o,p:Lt(0,0,0,-5),ang:PI/2},{nom:'Aïcha',g:AICHA.g,o:AICHA.o,p:Lt(0,0,3,-3.5),ang:PI},{nom:'Papa Ndong',g:PAPA.g,o:PAPA.o,p:Lt(0,0,5,-9),ang:-PI/3}],
+      lignes:[['Papa Ndong',"Devant vos amis et devant toute la ville, je vous déclare mari et femme !"],['Maya',"Vive les mariés !"],['Junior',"Enfin une bonne raison de faire la fête sur les toits !"],["Wadia'a","Pour toujours, Calvine."]]},
+    {t:'aller',p:{x:XMER+8,z:-20},r:7,txt:"Rejoignez la fête sur la plage, main dans la main"},
+    {t:'cine',p:{x:XMER+8,z:-20},r:9,h:3,invites:[{nom:"Wadia'a",g:WADIAA.g,o:WADIAA.o,p:{x:XMER+7,z:-19},ang:-PI/2}],
+      lignes:[['Calvine',"Le Cercle est tombé, Mbolo respire… et Wadia'a est à mes côtés."],["Wadia'a","Alors on vit heureux. Jusqu'à la fin."]]}],
+  fin:[['Fin',"Et Calvine et Wadia'a vécurent heureux jusqu'à la fin. Merci d'avoir joué aux Toits de Mbolo, un jeu de Dan Calvine Allogho. Le monde reste ouvert : activités, courses et défis vous attendent."]]});
 
+// v28 : une quarantaine de missions (40 avec la mission finale)
+{const RETIREES=new Set(['A7','A9','A10','A12','A16','B3','B5','B7','B10','B13','C5','C7','C9','C10','C12']);for(let i=MISSIONS.length-1;i>=0;i--)if(RETIREES.has(MISSIONS[i].id))MISSIONS.splice(i,1)}
 // ===== ACTIVITÉS (rejouables à tout moment) =====
 [['Mbolo',15,4],['Owenda',9,83],['Port-Azur',8,-90],["N'Toma",88,20]].forEach(([v,gi,gj])=>ACT({id:'tir_'+v,titre:'Stand de tir de '+v,lieu:v,gain:0,don:{nom:'Moniteur',g:'h',o:{coiffe:'casquette',cc:0x2f4a24},p:Lt(gi,gj,3.5,7.4)},etapes:[{t:'stand',p:Lt(gi,gj,3.5,6.4),ville:v,duree:45,txt:'Touchez un maximum de cibles'}]}));
 ACT({id:'air_mbolo',titre:'Défi aérien de Mbolo',lieu:'Aéroport de Mbolo',gain:0,don:{nom:'Instructeur',g:'h',o:{},p:{x:AIR1.x+30,z:AIR1.z+20}},etapes:[{t:'aller',p:{x:AIR1.x,z:AIR1.z},r:14,v:'avion',txt:'Montez dans l\'avion sur la piste'},
@@ -7511,7 +7526,7 @@ function ecran(nom,arg){const R=$('pCorps');R.innerHTML='';const jeu=etat==='pau
     bouton(m,'Carte',()=>{grande=true;miniN=0;pause(false)});bouton(m,'Missions',()=>ecran('missions'));bouton(m,'Inventaire et tenue',()=>ouvrirBoutique('dressing'));bouton(m,'Statistiques',()=>ecran('stats'));bouton(m,'Comment faire ? (guide)',()=>{guideDe='menu';ecran('guide')});bouton(m,'Paramètres',()=>ecran('reglages'));bouton(m,'Débloquer Calvine (replacer dans la rue)',()=>{pause(false);debloquer(false)});bouton(m,'Signaler un problème',()=>ecran('rapport'));
     bouton(m,'Retour au menu principal',()=>{ecrire('auto');etat='menu';$('pause').hidden=true;$('hud').hidden=true;$('tactile').hidden=true;$('accueil').hidden=false;etatBouton()})}
   else if(nom==='rapport'){T('Signaler un problème');el('p',"Copiez ce rapport et envoyez-le à Claude avec quelques mots sur ce qui s'est passé.",'petit',R);
-    const txt=['Les Toits de Mbolo v27','Appareil : '+navigator.userAgent,'Écran : '+innerWidth+'×'+innerHeight+' · tactile : '+TACTILE,'Images/s : '+Math.round(ipsJ)+' · qualité : '+palier+' · images très lentes : '+lentes,
+    const txt=['Les Toits de Mbolo v29','Appareil : '+navigator.userAgent,'Écran : '+innerWidth+'×'+innerHeight+' · tactile : '+TACTILE,'Images/s : '+Math.round(ipsJ)+' · qualité : '+palier+' · images très lentes : '+lentes,
       'État : '+etat+' · véhicule : '+(auto?auto.type+' '+Math.round(Math.abs(auto.v)*3.6)+' km/h':'à pied')+' · position '+Math.round(J.x)+', '+Math.round(J.y)+', '+Math.round(J.z)+' · '+(mission?'mission '+mission.def.id:'hors mission'),
       'Radio : '+STATIONS[RADIO.st].n+' · audio : '+(audio?audio.state:'aucun'),'--- Journal ---'].concat(JOURNAL.length?JOURNAL:['(aucune erreur notée)']).join('\n');
     const ta=el('textarea',null,'',R);ta.value=txt;ta.readOnly=true;ta.style.cssText='width:100%;height:190px;font:12px/1.4 monospace;border-radius:10px;padding:8px;border:0';
@@ -7553,7 +7568,7 @@ const GUIDE=[
    +'<text x="58" y="125" fill="#f7d038" font-size="12">1 · Courir</text><text x="126" y="34" fill="#f7d038" font-size="12">2 · Sauter</text><text x="248" y="40" fill="#f7d038" font-size="12">3 · Grimper</text>'
    +'<rect x="250" y="120" width="56" height="7" rx="3" fill="#24343d"/><rect x="250" y="120" width="56" height="7" rx="3" fill="#5fc3ff"><animate attributeName="width" values="56;56;20;20;56" keyTimes="0;.62;.82;.9;1" dur="5s" repeatCount="indefinite"/></rect><text x="250" y="141" fill="#9fc4d6" font-size="9">souffle</text></svg>',
   etapes:['Déplacez Calvine avec le joystick, les touches ou le stick gauche ; orientez la caméra en glissant sur l\'écran.','Courez pour prendre de l\'élan, puis sautez juste avant le bord pour passer d\'un toit à l\'autre.','Avancez contre un mur pour l\'escalader. L\'escalade consomme le souffle (barre bleue) ; il remonte quand vous vous reposez.','Les toits sont le chemin le plus sûr : les patrouilles surveillent surtout la rue.'],
-  cmd:{tactile:'Joystick à gauche · Course · Saut · glisser l\'écran pour la caméra',manette:'Stick gauche · R2 courir · ✕ sauter · stick droit caméra',clavier:'ZQSD ou flèches · Maj courir · Espace sauter · souris caméra'}},
+  cmd:{tactile:'Joystick à gauche (Calvine court tout seul) · Saut · glisser l\'écran pour la caméra ; en véhicule : flèches ◀ ▶ ▲ ▼',manette:'Stick gauche (course automatique) · ✕ sauter · stick droit caméra',clavier:'ZQSD ou flèches (course automatique, Maj pour marcher) · Espace sauter · souris caméra'}},
  {id:'voler',ic:'💰',t:'Voler de l\'argent',r:'Par derrière, en discret',
   svg:SVG0+'<path d="M200 90 L310 38 L310 142 Z" fill="rgba(255,90,90,.16)"/><text x="268" y="94" fill="#ff8a8a" font-size="10">regard</text>'
    +'<circle cx="200" cy="90" r="13" fill="#6b8fa3"/><path d="M212 90 h10" stroke="#fff" stroke-width="3"/>'
@@ -7622,7 +7637,7 @@ const GUIDE=[
    +'<g font-size="20"><text x="200" y="40" fill="#f7d038">★<animate attributeName="fill" values="#f7d038;#f7d038;#55606a;#55606a" keyTimes="0;.55;.62;1" dur="5s" repeatCount="indefinite"/></text><text x="224" y="40" fill="#f7d038">★<animate attributeName="fill" values="#f7d038;#f7d038;#55606a;#55606a" keyTimes="0;.6;.67;1" dur="5s" repeatCount="indefinite"/></text><text x="248" y="40" fill="#f7d038">★<animate attributeName="fill" values="#f7d038;#f7d038;#55606a;#55606a" keyTimes="0;.65;.72;1" dur="5s" repeatCount="indefinite"/></text></g>'
    +'<text x="12" y="22" fill="#cfe3ec" font-size="11">Sortez de leur vue</text></svg>',
   etapes:['Un délit vu par un témoin déclenche un avis de recherche : les étoiles en haut de l\'écran montrent son niveau.','Plus il y a d\'étoiles, plus les policiers sont nombreux et décidés.','Sortez de leur champ de vision et éloignez-vous : l\'avis baisse avec le temps.','Au garage, la peinture du véhicule efface l\'avis de recherche ; l\'avocat (téléphone, après la mission « Leçon de tir ») le réduit pour 4 000 F.','Si vous êtes arrêté, vous payez une amende de 2 000 F. Les gangs, eux, perdent votre trace au-delà de 100 m.'],
-  cmd:{tactile:'Course pour fuir · Discret pour passer inaperçu',manette:'R2 courir · appui stick gauche discret',clavier:'Maj courir · C discret'}},
+  cmd:{tactile:'Calvine court par défaut · Discret pour passer inaperçu',manette:'Course automatique · appui stick gauche discret',clavier:'Course automatique, Maj pour marcher · C discret'}},
  {id:'sante',ic:'❤️',t:'Santé et souffle',r:'Se soigner, reprendre son souffle',
   svg:SVG0+'<text x="20" y="52" fill="#cfe3ec" font-size="11">Santé</text><rect x="20" y="60" width="280" height="16" rx="8" fill="#24343d"/><rect x="20" y="60" width="280" height="16" rx="8" fill="#e5484d"><animate attributeName="width" values="280;280;110;110;280" keyTimes="0;.15;.3;.45;1" dur="6s" repeatCount="indefinite"/></rect>'
    +'<text x="20" y="112" fill="#cfe3ec" font-size="11">Souffle</text><rect x="20" y="120" width="280" height="12" rx="6" fill="#24343d"/><rect x="20" y="120" width="280" height="12" rx="6" fill="#5fc3ff"><animate attributeName="width" values="280;120;280" keyTimes="0;.5;1" dur="6s" repeatCount="indefinite"/></rect>'
@@ -7696,12 +7711,15 @@ function planIntro(){const a=antenne,s=soldats[0];if(creer&&!maya)try{maya=creer
   if(maya){maya.g.visible=true;maya.g.position.set(J.x+1.15,J.y,J.z+.5);maya.g.rotation.y=Math.atan2(-1.15,-.5)}J.ang=Math.atan2(1.15,.5);placerJoueur();
   const duo=()=>[J.x+.55,J.y+1.35,J.z+.25],b=J.ang+PI/2;
   return[O([40,8,20],200,100,2.2,2.9,7.5,'Mbolo',"Une ville côtière vivante, entre l'océan et la forêt. Depuis trois jours, plus aucun téléphone ne passe."),
+    O([AIR1.x,6,AIR1.z],90,30,.6,1.3,7,'Mbolo',"Des avions relient les villes, des hélicoptères attendent sur les plus hauts toits, et chaque voiture de la ville peut être empruntée."),
+    O([XMER-30,1,0],55,12,4.2,4.9,7,'Mbolo',"Mais prudence : au large rôdent les requins, et dans la forêt profonde vivent des chasseurs qui n'aiment pas les intrus."),
     O([a.x,a.y,a.z],48,9,.4,1.4,7,'La Tour du Port',"L'antenne principale est éteinte. On murmure que c'est l'œuvre du Cercle, l'organisation du Gouverneur."),
     O(()=>[s.x,1.2,s.z],9,3.2,1,2.1,6.5,'Les patrouilles',"Ses hommes surveillent les balises relais posées dans la ville. Ils arrêtent quiconque s'en approche de trop près."),
     O(duo,4.4,.6,b-.5,b+.1,7,'Maya',"Calvine, tu es le seul coursier qui passe par les toits. Aïcha, la journaliste, a des preuves contre le Cercle. Sans réseau, elle ne peut rien publier."),
     O(()=>TAXI0?[TAXI0.x,1,TAXI0.z]:duo(),7,2.6,.3,1.3,7,'Maya',"Mais d'abord, il te faut de l'argent. Un taxi t'attend juste en bas : monte, lance le service et fais des courses jusqu'à 10 000 F."),
     O(duo,3.6,.4,b+.3,b+.7,6.5,'Maya',"Ensuite, récupère les balises sur les toits du centre-ville, faisceaux jaunes : le trajet s'affichera sur ta carte. Attention aux patrouilles : reste discret, ou passe par les hauteurs."),
-    O(duo,3.2,.5,b-1.1,b-.8,4.5,'Calvine',"Compris : d'abord le taxi, ensuite les balises.")]}
+    O(duo,3.2,.5,b-1.1,b-.8,4.5,'Calvine',"Compris : d'abord le taxi, ensuite les balises."),
+    O(duo,2.8,.5,b-.6,b-.2,6,'Calvine',"Et quand tout sera fini, elle m'attend. Je lui ai promis une vie tranquille, au bord de l'océan.")]}
 function planEtape(k){const E=ETAPES[k],P=(r,h,qui,txt,d)=>O([E.x,E.y,E.z],r,h,.6,1.6,d||7.5,qui,txt);
   if(k===1){const b=balises.find(q=>q.prix&&!q.prise)||balises[4];return[O([b.x,b.y,b.z],9,3.5,.3,1.5,8,'Maya',"Bien joué. Les autres balises sont verrouillées par des boîtiers payants, faisceaux rouges. Rends service aux habitants marqués d'un « ! » et gagne de quoi en ouvrir deux.")]}
   if(k===2)return[O([antenne.x,antenne.y,antenne.z],40,6,2,3.1,8,'Aïcha',"Ici Aïcha. La Tour du Port porte l'antenne principale. Monte tout en haut et rallume-la : mes preuves contre le Cercle partiront de là.")];
@@ -7939,24 +7957,29 @@ function majSA(dt){majAbandon(dt);if(!prologue.fait&&TAXI0&&!(auto&&auto.type===
   if(auto&&!auto.air&&!auto.mer)progresser('conduite',dt*Math.abs(auto.v)/900)}
 
 /* ---------- teaser de gameplay joué en direct au lancement ---------- */
-const TZ={x:560,z:520},PLANS=[{d:2.9,mot:'Saute',sous:'Parachute au-dessus de Mbolo'},{d:2.7,mot:'Roule',sous:'Motos, voitures, bateaux, avions'},{d:3,mot:'Fuis',sous:'La police ne lâche rien'},{d:2.9,mot:'Tire',sous:'Gangs, missions, explosions'},{d:1e9,mot:'',sous:''}];
+const TZ={x:560,z:520},PLANS=[{d:3,mot:'',sous:'Mbolo, la ville des toits'},{d:2.7,mot:'',sous:'Les rues sont à vous'},{d:3.2,mot:'',sous:'Des vols entre les villes'},{d:3.2,mot:'',sous:'Une forêt encore sauvage'},{d:2.9,mot:'',sous:'Le Cercle ne vous lâchera pas'},{d:3.6,mot:'',sous:"Et elle, au bout du chemin"},{d:1e9,mot:'',sous:''}],TFIN=PLANS.length-1;
 let TS=null,teaserFait=false;
 function libreAuto(t,sauf){return autos.find(a=>a.type===t&&!a.detruit&&a.etat!=='joueur'&&!sauf.includes(a))}
 function debutTeaser(){if(teaserFait||!pret||window.__sansCine||etat!=='menu')return false;teaserFait=true;
   const A=[];const moto=autos.find(a=>a.deux&&a.type!=='velo'&&a.pilote&&!a.fixe&&!a.detruit)||libreAuto('motoS',A);A.push(moto);const voit=libreAuto('supercar',A)||libreAuto('sport',A);A.push(voit);const flic=libreAuto('police',A);A.push(flic);const cib=libreAuto('berline',A)||libreAuto('van',A);
-  TS={t:0,k:-1,tk:0,J0:{x:J.x,y:J.y,z:J.z,ang:J.ang},h0:heure,moto,voit,flic,cib,tir:0,boum:false,mus:0,pas:0};
+  const avion=engins.find(e=>(e.type==='jet'||e.type==='avion')&&!e.toit&&e.base&&Math.abs(e.base.z-(AERO[0].j0+2)*PAS+2)<1)||engins.find(e=>e.type==='jet'&&!e.toit);
+  TS={t:0,k:-1,tk:0,J0:{x:J.x,y:J.y,z:J.z,ang:J.ang},h0:heure,moto,voit,flic,cib,avion,av0:avion?{x:avion.x,y:avion.y,z:avion.z,ang:avion.ang}:null,tir:0,boum:false,mus:0,pas:0,foret:null};
+  majMonde(AERO[0].g0*PAS+120,(AERO[0].j0+1)*PAS,2000);
   for(const c of[moto,voit,flic,cib])if(c){c.etat0=c.etat;c.etat='mission';c.g.visible=false;c.v=0;c.dg=0;c.feu=0}
   etat='teaser';$('accueil').hidden=true;$('teaser').hidden=false;$('hud').hidden=true;$('tLogo').innerHTML=$('splash').querySelector('svg').outerHTML;
   heure=.6;J.x=TZ.x;J.z=TZ.z;J.y=0;majMonde(J.x,J.z,2500);
   try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();initSon();radioInit()}catch(_){}
   $('tSon').hidden=!!(audio&&audio.state==='running');planTeaser(0);return true}
 function planTeaser(k){TS.k=k;TS.tk=0;const P=PLANS[k],f=$('tFlash');f.className='';void f.offsetWidth;f.className='go';
-  const m=$('tMot'),so=$('tSous');m.className=so.className='';void m.offsetWidth;m.textContent=P.mot;so.textContent=P.sous;if(P.mot){m.className='go';so.className='go'}
-  $('tTitre').hidden=k<4;$('tTexte').hidden=k>=4;J.para=false;parachute.visible=false;for(const q in ARMESV)ARMESV[q].visible=false;if(joueur)joueur.g.visible=k===0||k===3;
-  const T=TS;if(T.moto)T.moto.g.visible=k===1;if(T.voit)T.voit.g.visible=k===2;if(T.flic)T.flic.g.visible=k===2;if(T.cib)T.cib.g.visible=k===3;
-  if(k===3&&T.cib){Object.assign(T.cib,{x:506,z:466.8,y:0,ang:PI/2,detruit:false});poserAuto(T.cib)}
-  bip(k===4?220:140,.25,'sawtooth',.04);if(audio&&son.ok)detonation(55,.6,.35)}
-function musiqueTeaser(){if(!audio||!son.ok||!RADIO.g||audio.state!=='running')return;const t=audio.currentTime,S=STATIONS[1];RADIO.g.gain.setTargetAtTime(TS.k>=4?.12:.2,t,.2);
+  const m=$('tMot'),so=$('tSous');m.className=so.className='';void m.offsetWidth;m.textContent=P.mot;so.textContent=P.sous;if(P.mot)m.className='go';if(P.sous)so.className='go'
+  $('tTitre').hidden=k<TFIN;$('tTexte').hidden=k>=TFIN;J.para=false;parachute.visible=false;for(const q in ARMESV)ARMESV[q].visible=false;if(joueur)joueur.g.visible=k===0||k===4||k===5;heure=k===5?.695:.6;
+  const T=TS;if(T.moto)T.moto.g.visible=k===1;if(T.voit)T.voit.g.visible=false;if(T.flic)T.flic.g.visible=false;if(T.cib)T.cib.g.visible=k===4;
+  if(k===3){const P=T.chP={x:1650,z:150};J.x=P.x;J.z=P.z+25;J.y=0;majMonde(J.x,J.z,8000);T.ch=[];for(let q=0;q<3;q++){const c=pnjAmb('chasseur');if(c){activerAmb(c,P.x-16,P.z,PI/2);T.ch.push(c)}}if(!FAUNE.length)FAUNE.push(fabAnimal('antilope'));T.an=FAUNE[0];Object.assign(T.an,{mort:false,actif:true});T.an.g.visible=true}
+  else if(T.ch){for(const c of T.ch)libererAmb(c);T.ch=null;if(T.an){T.an.g.visible=false;T.an.actif=false}}
+  if(k===5){const W=pnj(WADIAA.nom,WADIAA.g,WADIAA.o,{x:XMER+10,z:31.3},-PI/2);if(W){W.signe.visible=false;T.wad=W}}else if(T.wad){cacherPnj(T.wad);T.wad=null}
+  if(k===4&&T.cib){Object.assign(T.cib,{x:506,z:466.8,y:0,ang:PI/2,detruit:false});poserAuto(T.cib)}
+  bip(k===TFIN?220:140,.25,'sawtooth',.04);if(audio&&son.ok)detonation(55,.6,.35)}
+function musiqueTeaser(){if(!audio||!son.ok||!RADIO.g||audio.state!=='running')return;const t=audio.currentTime,S=STATIONS[1];RADIO.g.gain.setTargetAtTime(TS.k>=TFIN?.12:.2,t,.2);
   if(TS.mus<t)TS.mus=t+.05;const d=60/S.bpm/4;let n=0;while(TS.mus<t+.2&&n++<8){try{pasRadio(S,TS.pas,TS.mus)}catch(_){}TS.pas++;TS.mus+=d}}
 function majTeaser(dt){const T=TS;if(!T)return;T.t+=dt;T.tk+=dt;const P=PLANS[T.k];if(T.tk>=P.d){planTeaser(T.k+1);return}const u=T.tk,cam=camera;musiqueTeaser();
   if(T.k===0){// parachute au-dessus de la ville
@@ -7965,20 +7988,28 @@ function majTeaser(dt){const T=TS;if(!T)return;T.t+=dt;T.tk+=dt;const P=PLANS[T.
   else if(T.k===1&&T.moto){// moto lancée dans une rue, qui se faufile
     const c=T.moto,x=430+36*u,z=466.8+Math.sin(u*2.3)*1.3,dz=Math.cos(u*2.3)*1.3*2.3;c.x=x;c.z=z;c.y=0;c.v=36;c.ang=Math.atan2(36,dz);c.pench=-Math.sin(u*2.3)*.32;poserAuto(c);majPilotes(dt);
     J.x=x;J.z=z;cam.position.set(x+4.2-u*1.1,.75+u*.12,z-2.9);cam.lookAt(x-1,.95,z)}
-  else if(T.k===2&&T.voit){// course-poursuite sur la rocade
-    const c=T.voit,x=600+44*u;Object.assign(c,{x,z:556.8,y:HE,v:44,ang:PI/2});poserAuto(c);if(T.flic){Object.assign(T.flic,{x:x-15-Math.sin(u*3)*1.2,z:553.4,y:HE,v:42,ang:PI/2});poserAuto(T.flic)}
-    J.x=x;J.z=555;secousse=Math.max(secousse,.1);cam.position.set(x+6.5-u*4.2,HE+1.05+u*.3,551.6);cam.lookAt(x-2,HE+.9,555.6);if(u>.4&&!T.passe){T.passe=1;detonation(80,.5,.3)}}
-  else if(T.k===3){// Calvine ouvre le feu, la voiture explose
+  else if(T.k===2&&T.avion){// décollage à l'aéroport de Mbolo
+    const e=T.avion,zr=(AERO[0].j0+1)*PAS,x0=(AERO[0].g0+1)*PAS,x=x0+10*u+11*u*u,y=u>1.7?Math.pow(u-1.7,2)*7:0;Object.assign(e,{x,z:zr,y,ang:PI/2,tang:-Math.min(.28,Math.max(0,u-1.6)*.3),roul:0,v:30});if(e.rotor){if(e.rotor.helice)e.rotor.rotation.z+=dt*40;else e.rotor.rotation.y+=dt*30}poserEngin(e);
+    J.x=x;J.z=zr;cam.position.set(x+16-u*3,1.7+y*.5,zr+11-u);cam.lookAt(x-1,1.6+y,zr)}
+  else if(T.k===3){// chasseurs préhistoriques à la poursuite d'une antilope
+    const P=T.chP;majMonde(J.x,J.z,600);const ax=P.x-6+u*7.2;if(T.an){Object.assign(T.an,{x:ax,z:P.z+Math.sin(u*2)*.8,ang:PI/2,v:7.2});poserAnimal(T.an,dt)}
+    (T.ch||[]).forEach((c,q)=>{Object.assign(c,{x:ax-7-q*1.7+Math.sin(u*3+q)*.3,z:P.z+(q-1)*1.5,ang:PI/2,v:6.5});poserAmb(c,dt,'course')});
+    cam.position.set(ax-3.5,1.7,P.z+8.5);cam.lookAt(ax-5,1.05,P.z)}
+  else if(T.k===4){// Calvine ouvre le feu, la voiture explose
     J.x=521;J.z=461.2;J.y=0;J.ang=Math.atan2(506-521,466.8-461.2);placerJoueur();if(joueur){joueur.maj(dt,'repos',0);poseTir(joueur,J.ang,.02,true);porterArme(joueur,'smg',J.ang,.02,ARMESV.smg)}
     const fx=Math.sin(J.ang),fz=Math.cos(J.ang),rx=fz,rz=-fx;T.tir-=dt;
     if(u>.35&&u<2.3&&T.tir<=0){T.tir=.085;const mx=J.x+fx*.9+rx*-.15,my=1.38,mz=J.z+fz*.9+rz*-.15;tracante(mx,my,mz,506+(Math.random()-.5)*1.6,.6+Math.random()*.9,466.8+(Math.random()-.5)*1.2);effet(LUEUR_TIR,mx,my,mz,.7,.05,0,true);detonation(420,.07,.22)}
     if(u>1.55&&!T.boum&&T.cib){T.boum=true;exploser(T.cib);secousse=.7}
     const w=u*.15;cam.position.set(J.x-fx*(1.7-w)+rx*1.6,1.75,J.z-fz*(1.7-w)+rz*1.6);cam.lookAt(J.x+fx*7+rx*.3,1.25,J.z+fz*7+rz*.3)}
+  else if(T.k===5){// Calvine et sa bien-aimée au coucher du soleil, face à l'océan
+    J.x=XMER+10;J.z=30;J.y=0;J.ang=0;placerJoueur();if(joueur)joueur.maj(dt,'repos',0);if(T.wad){T.wad.m.position.set(XMER+10,appui(XMER+10,31.3,1,.3),31.3);T.wad.m.rotation.y=PI;try{vivre(T.wad,dt,'repos',0)}catch(_){}}
+    const v=Math.min(1,u/3.4);cam.position.set(XMER+15.5-v*2,1.45+v*.2,30.65+.8-v*.6);cam.lookAt(XMER+9,1.3,30.65)}
   else{// titre : grue qui s'élève au-dessus de la ville, vers l'océan
     const v=Math.min(1,u/4.5),e=v*v*(3-2*v);J.x=TZ.x;J.z=TZ.z;cam.position.set(TZ.x+20-e*30,5+e*68,TZ.z+70+e*30);cam.lookAt(TZ.x-260,8+e*2,TZ.z-60)}
-  majFX(dt);majFeux(dt)}
+  try{if(T.k===0)majOiseaux(dt)}catch(_){}majFX(dt);majFeux(dt)}
 function finTeaser(){if(!TS)return;const T=TS;TS=null;$('teaser').hidden=true;heure=T.h0;J.para=false;parachute.visible=false;for(const q in ARMESV)ARMESV[q].visible=false;secousse=0;
   for(const c of[T.moto,T.voit,T.flic,T.cib])if(c){c.etat='ia';c.de=null;c.z=1e6;c.g.visible=false;c.detruit=false;c.dg=0;c.feu=0;c.pench=0;c.y=0}
+  if(T.avion&&T.av0){Object.assign(T.avion,T.av0,{tang:0,roul:0,v:0});poserEngin(T.avion)}if(T.wad)cacherPnj(T.wad);try{for(const c of(T.ch||[]))libererAmb(c);for(const a of FAUNE){a.g.visible=false;a.actif=false}}catch(_){}
   J.x=T.J0.x;J.y=T.J0.y;J.z=T.J0.z;J.ang=T.J0.ang;if(joueur){joueur.g.visible=true;placerJoueur()}camOk=false;if(RADIO.g&&audio)RADIO.g.gain.setTargetAtTime(0,audio.currentTime,.15);
   etat='menu';$('accueil').hidden=false;majMonde(J.x,J.z,1500)}
 $('teaser').addEventListener('click',e=>{if(e.target.closest('#tSon'))return;finTeaser()});
