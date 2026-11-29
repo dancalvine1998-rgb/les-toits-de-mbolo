@@ -6937,6 +6937,8 @@ function lancerMission(def){if(mission)return;cacherPnj(rdv&&rdv.pnj);const don=
 const dureeTxt=t=>clamp(2.8+(t||'').length*.055,4,9.5);
 function cibleEtape(E){if(!E)return null;if(E.p)return E.p;if(E.veh&&E.veh.p)return E.veh.p;if(E.ennemis&&E.ennemis[0])return E.ennemis[0].p;if(E.vagues)return E.vagues[0][0].p;if(E.cps)return E.cps[0];if(E.anneaux)return E.anneaux[0];if(E.objs)return E.objs[0].p||E.objs[0];if(E.pts)return E.pts[0];return null}
 function debutEtape(premier){const E=mission.def.etapes[mission.k];mission.st={E,t:0,n:0,ok:false};BALISES_M.forEach(cacher);marqueurs.length=0;gpsCible=null;trajetT=0;$('jauge').hidden=true;
+  if(E.surVeh&&mission.posVeh){const V=mission.posVeh,fx=Math.sin(V.ang),fz=Math.cos(V.ang),rx=fz,rz=-fx; // étape recalée là où le véhicule s'est arrêté
+    if(E.pts)E.pts=[{x:V.x-fx*3.6,z:V.z-fz*3.6}];if(E.centre)E.centre={x:V.x,z:V.z};if(E.objs)E.objs=E.objs.length===1?[{x:V.x+rx*2.6,z:V.z+rz*2.6}]:[{x:V.x-fx*4.2+rx*1.6,z:V.z-fz*4.2+rz*1.6},{x:V.x-fx*4.2-rx*1.6,z:V.z-fz*4.2-rz*1.6}]}
   const f=ETP[E.t];if(f&&f.debut)f.debut(mission.st,E);if(!premier){if(E.cine){const t=cibleEtape(E)||{x:J.x,z:J.z};jouerCine(E.cine.map(([qui,txt],k)=>O([t.x,1.4,t.z],12+k*3,5,.3+k*.6,.9+k*.6,dureeTxt(txt),qui,txt)),()=>dire(E.txt,false,5))}else if(E.txt)dire(E.txt,false,5)}}
 function etapeOK(){bip(880,.08);const k=mission.k+1;if(k>=mission.def.etapes.length){reussirMission();return}mission.k=k;debutEtape()}
 function reussirMission(){const m=mission,def=m.def,gain=(def.gain||0)+m.gainBonus;nettoyerMission();mission=null;argent+=gain;majArgent();if(def.armes)for(const[k,n]of def.armes)donnerArme(k,n);
@@ -6980,14 +6982,14 @@ const ETP={
   poursuite:{debut(st,E){const V=E.veh,c=prendreAuto(V.type||'berline',V.p,V.ang||0);st.c=c;if(!c)return;c.fuyard=true;c.stopDg=E.but==='arreter'?(E.dg||4):99;marqueurs.push(c);st.loin=0;st.cd=2;
       if(E.but==='detruire'){c.dg=Math.max(c.dg||0,2);const A=ARMES[arsenal.act];if(!arme()||A.lance){const k=ORDRE.find(k=>k!=='poing'&&arsenal.poss[k]&&!ARMES[k].lance&&((arsenal.mun[k]||0)+(arsenal.charg[k]||0))>0);if(k)choisirArme(k);else{donnerArme('pistolet',48);choisirArme('pistolet')}}
         if(typeof modeTactile==='function')modeTactile();setTimeout(()=>dire('Tirez sur le SUV depuis votre voiture : bouton Tirer (clic gauche ou J, □ à la manette). La visée est automatique.',false,6),400)}},
-    maj(st,E,dt){const c=st.c;if(!c)return true;const d=Math.hypot(c.x-J.x,c.z-J.z);gpsCible={x:c.x,z:c.z};trajetT=Math.min(trajetT,.5);if(E.but==='detruire'&&c.detruit)return true;if(c.detruit&&E.but!=='detruire')return E.but==='arreter'?true:'Le véhicule a explosé.';
-      if(c.dg>=(c.stopDg||99)){if(!st.stop){st.stop=1;dire(E.stopTxt||'Le véhicule est hors d\'usage : approchez-vous.',false,3)}if(d<5)return true}else conduire(c,dt,(E.vit||17)*(d<25?1.05:d>80?.75:1),'fuite');
+    maj(st,E,dt){const c=st.c;if(!c)return true;const d=Math.hypot(c.x-J.x,c.z-J.z);gpsCible={x:c.x,z:c.z};trajetT=Math.min(trajetT,.5);mission.posVeh={x:c.x,z:c.z,ang:c.ang};if(E.but==='detruire'&&c.detruit)return true;if(c.detruit&&E.but!=='detruire')return E.but==='arreter'?true:'Le véhicule a explosé.';
+      if(c.dg>=(c.stopDg||99)){c.v=0;if(!st.stop){st.stop=1;dire(E.stopTxt||'Le véhicule est hors d\'usage : approchez-vous.',false,3)}mission.posVeh={x:c.x,z:c.z,ang:c.ang};if(d<6)return true}else conduire(c,dt,(E.vit||17)*(d<25?1.05:d>80?.75:1),'fuite');
       if(E.tireurs&&!(c.dg>=(c.stopDg||99))&&!(c.feu>0)){st.cd-=dt;if(st.cd<=0&&d<38&&vueLibre(c.x,c.z,J.x,J.z)){st.cd=.8+Math.random()*.8;tirPNJ(c.x,1.6,c.z,ARMES.smg,d,.6)}}
-      const dLim=E.aide?420:240,tLim=E.aide?15:6;if(d>dLim&&!(c.feu>0)){st.loin+=dt;if(st.loin>tLim)return E.semeTxt||'Le véhicule vous a semé.';if(E.aide&&st.loin>4&&(st.avert=(st.avert||0)-dt)<=0){st.avert=4;dire('Le SUV s\'éloigne : rapprochez-vous ('+Math.ceil(tLim-st.loin)+' s).',true,2.5)}}else st.loin=0}},
+      const dLim=E.aide?420:240,tLim=E.aide?15:8;if(d<dLim*.6)st.vu=1;if(d>dLim&&!(c.feu>0)&&st.vu){st.loin+=dt;if(st.loin>tLim)return E.semeTxt||'Le véhicule vous a semé.';if(E.aide&&st.loin>4&&(st.avert=(st.avert||0)-dt)<=0){st.avert=4;dire((c.type==='van'?'Le fourgon':'Le SUV')+' s\'éloigne : rapprochez-vous ('+Math.ceil(tLim-st.loin)+' s).',true,2.5)}}else st.loin=0}},
   suivre:{debut(st,E){const V=E.veh,c=prendreAuto(V.type||'berline',V.p,V.ang||0);st.c=c;if(!c)return;c.route=chemin(c.x,c.z,E.dest.x,E.dest.z);marqueurs.push(c);st.pres=0;st.loin=0},
     maj(st,E,dt){const c=st.c;if(!c)return true;conduire(c,dt,E.vit||12);const d=Math.hypot(c.x-J.x,c.z-J.z);gpsCible={x:c.x,z:c.z};if(c.detruit)return'Le véhicule suivi a été détruit.';
       if(d<(E.min||11)){st.pres+=dt;if(st.pres>3)return'Vous avez été repéré : trop près.';if(toastT<=0)dire('Trop près : reculez !',true,1.5)}else st.pres=Math.max(0,st.pres-dt);
-      if(d>(E.max||110)){st.loin+=dt;if(st.loin>7)return'Vous l\'avez perdu de vue.';if(toastT<=0)dire('Ne le perdez pas !',true,1.5)}else st.loin=0;
+      if(d<(E.max||110))st.vu=1;if(d>(E.max||110)&&st.vu){st.loin+=dt;if(st.loin>7)return'Vous l\'avez perdu de vue.';if(toastT<=0)dire('Ne le perdez pas !',true,1.5)}else st.loin=0;
       if(c.arrive||Math.hypot(c.x-E.dest.x,c.z-E.dest.z)<10){c.v=0;return true}}},
   escorte:{debut(st,E){const V=E.veh,c=prendreAuto(V.type||'berline',V.p,V.ang||0);st.c=c;if(!c)return;c.route=chemin(c.x,c.z,E.dest.x,E.dest.z);marqueurs.push(c);st.emb=(E.embuscades||[]).map(q=>({...q,fait:false}));st.g=[]},
     maj(st,E,dt){const c=st.c;if(!c)return true;if(c.detruit)return E.perteTxt||'Le véhicule escorté a été détruit.';const d=Math.hypot(c.x-J.x,c.z-J.z);conduire(c,dt,d>70?0:(E.vit||13));gpsCible={x:c.x,z:c.z};if(d>70&&toastT<=0)dire('Restez près du véhicule escorté.',true,1.8);
@@ -7101,7 +7103,7 @@ MI({id:'A2',camp:'A',titre:'Le convoi',lieu:'Commissariat de Mbolo',gain:4000,do
     {t:'suivre',veh:{type:'van',p:C_(6,8),ang:0},dest:C_(12,30),vit:12,min:10,max:120,txt:'Suivez le fourgon cellulaire de loin'},
     {t:'tuer',ennemis:[...Gp(C_(12,31),2,['pistolet','smg'],'costume',{etat:'combat'})],alerte:true,txt:'Embuscade ! Éliminez les 2 tireurs du Cercle',cine:[['Calvine',"Ils attaquent le fourgon !"],['Capitaine Mavoungou',"Tenez bon, j'envoie des renforts !"]]},
     {t:'poursuite',veh:{type:'suv',p:C_(12,36),ang:0},but:'detruire',vit:15,tireurs:true,aide:true,txt:'Le Gouverneur s\'enfuit : détruisez le SUV des ravisseurs',cine:[['Calvine',"Un SUV noir l'emmène ! Je le prends en chasse."]]},
-    {t:'ramasser',objs:[C_(12,38)],nom:'Téléphone du Cercle',txt:"Récupérez le téléphone tombé de l'épave"}],
+    {t:'ramasser',surVeh:true,objs:[C_(12,38)],nom:'Téléphone du Cercle',txt:"Récupérez le téléphone tombé de l'épave"}],
   fin:[['Capitaine Mavoungou',"Le Gouverneur nous a filé entre les doigts, mais ce téléphone est une mine d'or. Je vous dois une fière chandelle."]],armes:[['pistolet',24]]});
 MI({id:'A3',camp:'A',titre:'Leçon de tir',lieu:'Stand de tir de Mbolo',gain:2000,don:D(KEVIN,Lt(15,4,3.5,9),PI),
   resume:"Kévin juge que Calvine doit savoir se défendre.",sms:"C'est Kévin. Si tu traînes avec la police maintenant, viens au stand de tir. Faut que tu saches tenir une arme.",
@@ -7226,9 +7228,9 @@ MI({id:'B5',camp:'B',titre:'La course des toits',lieu:'Centre-ville',gain:3000,d
 MI({id:'B6',camp:'B',titre:'Le fourgon blindé',lieu:'Avenue du quartier d\'affaires',gain:15000,don:D(KEVIN,PL_GARAGE,PI),
   resume:"Braquer un fourgon blindé.",sms:"Un fourgon blindé passe en ville toutes les semaines. Viens au garage, on prépare le coup.",
   brief:[['Kévin',"Le fourgon passe par l'avenue du quartier d'affaires. On le force à s'arrêter, on fait sauter les portes."],['Junior',"Moi je fais le guet. Toi, tu frappes fort et tu fuis vite."]],
-  etapes:[{t:'poursuite',veh:{type:'van',p:C_(4,-10),ang:PI/2},but:'arreter',dg:4,vit:14,tireurs:true,stopTxt:'Le fourgon est immobilisé : approchez-vous.',txt:'Immobilisez le fourgon blindé (percutez-le ou tirez dessus)'},
-    {t:'poser',pts:[C_(4,-10,0,3)],action:'Poser la charge sur la porte',nom:'Charge',txt:'Posez la charge sur la porte arrière'},{t:'fuir',centre:C_(4,-10),r:25,temps:8,rayon:9,txt:'Reculez !'},
-    {t:'ramasser',objs:[C_(4,-10,2,0),C_(4,-10,-2,1)],nom:'Sac de billets',txt:'Ramassez les sacs de billets'},{t:'semer',niv:3,txt:'Semez la police'}],fin:[['Kévin',"Quinze mille pour toi, et le reste pour équiper la bande. Joli travail."]]});
+  etapes:[{t:'aller',p:C_(2,-10),r:12,txt:"Prenez une voiture et rejoignez l'avenue du quartier d'affaires"},{t:'poursuite',veh:{type:'van',p:C_(4,-10),ang:PI/2},but:'arreter',dg:4,vit:12,aide:true,semeTxt:'Le fourgon vous a semé.',tireurs:true,stopTxt:'Le fourgon est immobilisé : approchez-vous.',txt:'Immobilisez le fourgon blindé (percutez-le ou tirez dessus)'},
+    {t:'poser',surVeh:true,pts:[C_(4,-10,0,3)],action:'Poser la charge sur la porte',nom:'Charge',txt:'Posez la charge sur la porte arrière'},{t:'fuir',surVeh:true,centre:C_(4,-10),r:25,temps:8,rayon:9,txt:'Reculez !'},
+    {t:'ramasser',surVeh:true,objs:[C_(4,-10,2,0),C_(4,-10,-2,1)],nom:'Sac de billets',txt:'Ramassez les sacs de billets'},{t:'semer',niv:3,txt:'Semez la police'}],fin:[['Kévin',"Quinze mille pour toi, et le reste pour équiper la bande. Joli travail."]]});
 MI({id:'B7',camp:'B',titre:'Le train de marchandises',lieu:'Gare de Mbolo',gain:12000,don:D(JUNIOR,PL_GARE,0),
   resume:"Dévaliser le wagon de marchandises des Requins.",sms:"Les Requins font passer leur marchandise par le train. On a un plan.",
   brief:[['Junior',"Le train côtier transporte une caisse des Requins jusqu'à Owenda. On monte, on la prend à l'arrivée."]],
@@ -7306,7 +7308,7 @@ MI({id:'C1',camp:'C',titre:'Bienvenue sur Mbolink',lieu:'Centre-ville',gain:3000
 MI({id:'C2',camp:'C',titre:'Le coursier',lieu:'Quartier d\'affaires',gain:4000,don:D(FANT,Tr(5,-4),0),
   resume:"Voler le scooter et le sac d'un coursier d'Atlantis Télécom.",sms:"Un coursier d'Atlantis Télécom transporte des cartes d'accès. Prenez-les.",
   brief:[['Le Fantôme',"Atlantis Télécom a racheté le réseau après la chute du Gouverneur. Ils écoutent toute la côte."],['Le Fantôme',"Leur coursier part du quartier d'affaires. Prenez son scooter, et son sac avec."]],
-  etapes:[{t:'poursuite',veh:{type:'scooter',p:C_(6,-5),ang:0},but:'arreter',dg:2,vit:13,txt:'Rattrapez et arrêtez le scooter du coursier'},{t:'ramasser',objs:[C_(6,-5,0,0)],nom:'Sac du coursier',txt:'Récupérez le sac'},{t:'semer',niv:1,txt:'Semez la police'}],
+  etapes:[{t:'poursuite',veh:{type:'scooter',p:C_(6,-5),ang:0},but:'arreter',dg:2,vit:13,txt:'Rattrapez et arrêtez le scooter du coursier'},{t:'ramasser',surVeh:true,objs:[C_(6,-5,0,0)],nom:'Sac du coursier',txt:'Récupérez le sac'},{t:'semer',niv:1,txt:'Semez la police'}],
   fin:[['Le Fantôme',"Ces cartes ouvrent les antennes d'Atlantis. Prochaine étape."]]});
 MI({id:'C3',camp:'C',titre:'Les antennes',lieu:'Mbolo',gain:7000,don:D(FANT,Tr(2,-12),0),
   resume:"Pirater trois antennes gardées par la sécurité d'Atlantis.",sms:"Trois antennes à pirater. La sécurité d'Atlantis est armée.",
@@ -7526,7 +7528,7 @@ function ecran(nom,arg){const R=$('pCorps');R.innerHTML='';const jeu=etat==='pau
     bouton(m,'Carte',()=>{grande=true;miniN=0;pause(false)});bouton(m,'Missions',()=>ecran('missions'));bouton(m,'Inventaire et tenue',()=>ouvrirBoutique('dressing'));bouton(m,'Statistiques',()=>ecran('stats'));bouton(m,'Comment faire ? (guide)',()=>{guideDe='menu';ecran('guide')});bouton(m,'Paramètres',()=>ecran('reglages'));bouton(m,'Débloquer Calvine (replacer dans la rue)',()=>{pause(false);debloquer(false)});bouton(m,'Signaler un problème',()=>ecran('rapport'));
     bouton(m,'Retour au menu principal',()=>{ecrire('auto');etat='menu';$('pause').hidden=true;$('hud').hidden=true;$('tactile').hidden=true;$('accueil').hidden=false;etatBouton()})}
   else if(nom==='rapport'){T('Signaler un problème');el('p',"Copiez ce rapport et envoyez-le à Claude avec quelques mots sur ce qui s'est passé.",'petit',R);
-    const txt=['Les Toits de Mbolo v29','Appareil : '+navigator.userAgent,'Écran : '+innerWidth+'×'+innerHeight+' · tactile : '+TACTILE,'Images/s : '+Math.round(ipsJ)+' · qualité : '+palier+' · images très lentes : '+lentes,
+    const txt=['Les Toits de Mbolo v31','Appareil : '+navigator.userAgent,'Écran : '+innerWidth+'×'+innerHeight+' · tactile : '+TACTILE,'Images/s : '+Math.round(ipsJ)+' · qualité : '+palier+' · images très lentes : '+lentes,
       'État : '+etat+' · véhicule : '+(auto?auto.type+' '+Math.round(Math.abs(auto.v)*3.6)+' km/h':'à pied')+' · position '+Math.round(J.x)+', '+Math.round(J.y)+', '+Math.round(J.z)+' · '+(mission?'mission '+mission.def.id:'hors mission'),
       'Radio : '+STATIONS[RADIO.st].n+' · audio : '+(audio?audio.state:'aucun'),'--- Journal ---'].concat(JOURNAL.length?JOURNAL:['(aucune erreur notée)']).join('\n');
     const ta=el('textarea',null,'',R);ta.value=txt;ta.readOnly=true;ta.style.cssText='width:100%;height:190px;font:12px/1.4 monospace;border-radius:10px;padding:8px;border:0';
