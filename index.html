@@ -279,7 +279,7 @@ button:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
   </div>
 </div>
 
-<div id="teaser" hidden><div class="tBande"></div><div class="tBande bas"></div><div id="tFlash"></div>
+<div id="teaser" hidden><div id="tFlou" hidden style="position:absolute;z-index:0;border-radius:45%;backdrop-filter:blur(16px) saturate(.8);-webkit-backdrop-filter:blur(16px) saturate(.8);pointer-events:none"></div><div class="tBande"></div><div class="tBande bas"></div><div id="tFlash"></div>
   <div id="tTexte"><div id="tMot"></div><div id="tSous"></div></div>
   <div id="tTitre" hidden><div id="tLogo"></div><h2>LES TOITS DE MBOLO</h2><p>Des toits, une ville, une histoire. Mbolo t'attend.</p><div class="tCont">Touchez l'écran pour continuer</div></div>
   <div class="tBtns"><button id="tSon" type="button">🔇 Activer le son</button><button id="tPasser" type="button">Passer ›</button></div></div>
@@ -5534,7 +5534,7 @@ function majConduite(dt){const c=auto;if(c.air){majVol(dt,c);return}if(c.mer){ma
   majNitro(c,dt);
   J.x=c.x;J.z=c.z;J.y=c.y;J.ang=c.ang;J.sol=true;J.air=0;J.souffle=Math.min(100,J.souffle+38*dt);
   if(sourisT>0)sourisT-=dt;else lacet=tourner(lacet,c.ang+PI,Math.min(1,dt*2.6));
-  placerJoueur();if(c.deux&&joueur){c.ph=(c.ph||0)+dt*Math.abs(c.v)*1.6;joueur.g.position.y=c.y+c.selle-.95;joueur.g.rotation.z=c.pench;joueur.maj(dt,'repos',0);poseAssis(c,c.ph)}}
+  if(c.deux&&joueur){c.ph=(c.ph||0)+dt*Math.abs(c.v)*1.6;joueur.maj(dt,'repos',0);poseAssis(c,c.ph)}else placerJoueur()}
 function ecarterAutos(){for(const c of autos){if(!c.g.visible)continue;const dx=J.x-c.x,dz=J.z-c.z;if(dx*dx+dz*dz>9||J.y>c.y+1.3)continue;
   const s=Math.sin(c.ang),k=Math.cos(c.ang),lx=dx*k-dz*s,lz=dx*s+dz*k;
   const A=c.deux?.55:1.3,B=c.deux?1.15:2.55;if(Math.abs(lx)<A&&Math.abs(lz)<B){let nx=lx,nz=lz;if(A-Math.abs(lx)<B-Math.abs(lz))nx=(lx<0?-1:1)*A;else nz=(lz<0?-1:1)*B;J.x=c.x+nx*k+nz*s;J.z=c.z-nx*s+nz*k}}}
@@ -5713,7 +5713,7 @@ function majManette(dt){if(gp.hs)return;let L;try{L=navigator.getGamepads?naviga
   const z=v=>Math.abs(v)<.16?0:v,b=i=>{const q=g.buttons[i];return q?(q.value||(q.pressed?1:0)):0},nv=i=>{const p=b(i)>.5,r=p&&!gpPrec[i];gpPrec[i]=p;return r};
   gp.x=z(g.axes[0]);gp.y=z(g.axes[1]);gp.cx=z(g.axes[2]||0);gp.cy=z(g.axes[3]||0);
   gp.av=b(7);gp.ar=b(6);gp.course=b(7)>.3?1:0;gp.bloc=b(4)>.5;gp.mo=b(0);gp.de=b(1);
-  if(gp.cx||gp.cy){lacet-=gp.cx*dt*2.8;tangage=clamp(tangage+gp.cy*dt*1.6,-.25,1.3);sourisT=1}
+  if(gp.cx||gp.cy){const kv=kVis();lacet-=gp.cx*dt*2.8*kv;tangage=clamp(tangage+gp.cy*dt*1.6*kv,-.25,1.3);sourisT=1}
   const A=nv(0),B=nv(1),X=nv(2),Y=nv(3),R1=nv(5),SE=nv(8),ST=nv(9),L3=nv(10);
   if(etat==='cine'){if(A)planSuivant();else if(B||ST)finCine();return}
   if(etat==='teaser'){if(A||B||ST)finTeaser();return}
@@ -5885,11 +5885,16 @@ function fabriquerDeuxRoues(type,c1,gi,gj){const g=new THREE.Group(),Q=(geo,c,x,
   autos.push({g,c1,type,deux:true,fixe:true,base,x:base.x,z:base.z,y:0,ang:0,v:0,etat:'gare',de:null,vers:null,apres:null,bloq:0,libre:0,pench:0,vm:P[0],ac:P[1],tr:P[2],selle:P[3],r:.55})}
 [['moto',0xd8452e,0,0],['velo',0x1f9d55,-1,1],['scooter',0xf7d038,2,-2],['velo',0x3a75c4,1,3],['moto',0x2a2c30,5,-4],['velo',0xe07b39,5,6],['velo',0xf2efe6,9,8],['scooter',0x3a75c4,6,12],['moto',0x1f9d55,10,15],
   ['moto',0x3a75c4,5,84],['motoS',0xd8452e,1,6],['motoS',0x111111,7,-12],['motoS',0xf7d038,3,88],['motoS',0x3a75c4,4,-88],['motoS',0x1f9d55,82,21],['moto',0xd8452e,85,24],['velo',0xf2efe6,83,19],['velo',0xd8452e,4,86],['scooter',0xe07b39,2,82],['moto',0xf7d038,3,-85],['velo',0x1f9d55,2,-86],['scooter',0xd8452e,5,-84]].forEach(([t,c,gi,gj])=>fabriquerDeuxRoues(t,c,gi,gj));
-function poseAssis(c,ph){if(!joueur||!joueur.os||!joueur.m)return;joueur.m.rotation.x=c.type==='moto'?.3:.16;joueur.m.position.y=0;joueur.g.updateMatrixWorld(true);
-  const fx=Math.sin(J.ang),fz=Math.cos(J.ang),rx=fz,rz=-fx,D=(v,s,up,f)=>v.set(rx*s+fx*f,up,rz*s+fz*f).normalize(),ped=c.type==='velo'?Math.min(1,Math.abs(c.v)/2):0;
-  for(const[n,s,d]of[['Left',1,0],['Right',-1,PI]]){const p=Math.sin(ph+d)*.4*ped;
-    viser(joueur.os(n+'UpLeg'),joueur.os(n+'Leg'),D(dA,s*.24,-.5+p,1),1);viser(joueur.os(n+'Leg'),joueur.os(n+'Foot'),D(dB,s*.04,-1,-.2-p*.4),1);
-    viser(joueur.os(n+'Arm'),joueur.os(n+'ForeArm'),D(dA,s*.34,-.62,1),1);viser(joueur.os(n+'ForeArm'),joueur.os(n+'Hand'),D(dB,-s*.12,-.12,1),1)}}
+// v32 : posture sur deux-roues : bassin sur la selle, mains sur les poignées, pieds sur les repose-pieds (ou pédales), par cinématique inverse
+const GEO2R={velo:{sy:1.0,sz:-.44,gy:1.0,gz:.32,gx:.24,py:.3,pz:0,px:.13,pc:.17,pen:.24},scooter:{sy:.74,sz:-.24,gy:1.07,gz:.42,gx:.26,py:.36,pz:.1,px:.15,pen:.16,ko:.3},moto:{sy:.93,sz:-.42,gy:1.03,gz:.46,gx:.29,py:.44,pz:-.02,px:.23,pen:.3,ko:1}};
+const v2a=new THREE.Vector3(),v2b=new THREE.Vector3();
+function poseDeuxRoues(A,osF,c,ph){const G=GEO2R[c.type==='velo'?'velo':c.type==='scooter'?'scooter':'moto'],fx=Math.sin(c.ang),fz=Math.cos(c.ang),rx=fz,rz=-fx,sh={os:osF};
+  A.g.userData.colle=true;c.g.position.set(c.x,c.y||0,c.z);c.g.rotation.set(0,c.ang,c.pench||0);c.g.updateMatrixWorld(true);v2a.set(0,G.sy-.93,G.sz);c.g.localToWorld(v2a);A.g.position.copy(v2a);A.g.rotation.set(0,c.ang,c.pench||0);A.m.rotation.x=G.pen;A.m.position.y=0;for(const[n,ax]of[['Hips',0],['Spine',.08],['Spine1',.08],['Spine2',.06],['Neck',-.1],['Head',-.08],['LeftShoulder',0],['RightShoulder',0]]){const b=osF(n);if(!b)continue;const u=b.userData;if(!u.q2r){u.q2r=b.quaternion.clone();u.p2r=b.position.clone()}b.quaternion.copy(u.q2r);if(n==='Hips')b.position.copy(u.p2r);else if(ax&&c.type!=='velo')b.rotateX(ax*(c.type==='moto'?1:.5))}
+  A.g.updateMatrixWorld(true);c.g.updateMatrixWorld(true);
+  for(const[n,s,d]of[['Left',1,0],['Right',-1,PI]]){
+    v2a.set(s*G.gx,G.gy,G.gz-.05);c.g.localToWorld(v2a);v2b.set(rx*s*.7-fx*.3,-1,rz*s*.7-fz*.3);ikB(sh,n+'Arm',n+'ForeArm',n+'Hand',v2a,v2b,1);
+    const pa=G.pc?ph+d:0;v2a.set(s*G.px,G.py+(G.pc?Math.cos(pa)*G.pc:0),G.pz+(G.pc?Math.sin(pa)*G.pc:0));c.g.localToWorld(v2a);v2b.set(fx+rx*s*(G.ko||.45),.2,fz+rz*s*(G.ko||.45));ikB(sh,n+'UpLeg',n+'Leg',n+'Foot',v2a,v2b,1)}}
+function poseAssis(c,ph){if(!joueur||!joueur.os||!joueur.m)return;poseDeuxRoues(joueur,n=>joueur.os(n),c,ph)}
 
 /* ---------- missions annexes supplémentaires ---------- */
 const gardes=[];let creerGarde=null;
@@ -5923,7 +5928,7 @@ addEventListener('blur',()=>{for(const k in touche)touche[k]=false});
 let glisse=false;
 canvas.addEventListener('mousedown',()=>{glisse=true;if(etat==='jeu'&&!TACTILE&&canvas.requestPointerLock){try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(_){}}});
 addEventListener('mouseup',()=>{glisse=false});
-addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas||glisse){sourisT=1.5;lacet-=e.movementX*.0032*regl.sens;tangage=clamp(tangage+e.movementY*.0028*regl.sens,-.25,1.3)}});
+addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas||glisse){sourisT=1.5;const kv=kVis();lacet-=e.movementX*.0032*regl.sens*kv;tangage=clamp(tangage+e.movementY*.0028*regl.sens*kv,-.25,1.3)}});
 if(TACTILE){
   const mz=$('manche'),bout=mz.firstElementChild;let idM=null;
   const majM=t=>{const r=mz.getBoundingClientRect();let x=(t.clientX-r.left-r.width/2)/(r.width/2),y=(t.clientY-r.top-r.height/2)/(r.height/2);const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}manche.x=x;manche.y=y;bout.style.transform=`translate(${x*34}px,${y*34}px)`};
@@ -5933,8 +5938,11 @@ if(TACTILE){
   mz.addEventListener('touchend',finM);mz.addEventListener('touchcancel',finM);document.addEventListener('touchend',finM,true);document.addEventListener('touchcancel',finM,true);
   razManche=()=>{idM=null;manche.x=manche.y=0;bout.style.transform=''};
   let idC=null,px=0,py=0;
-  canvas.addEventListener('touchstart',e=>{e.preventDefault();const t=e.changedTouches[0];idC=t.identifier;px=t.clientX;py=t.clientY},{passive:false});
-  canvas.addEventListener('touchmove',e=>{e.preventDefault();for(const t of e.changedTouches)if(t.identifier===idC){sourisT=1.5;lacet-=(t.clientX-px)*.006;tangage=clamp(tangage+(t.clientY-py)*.005,-.25,1.3);px=t.clientX;py=t.clientY}},{passive:false});
+  let tap0=0,tx0=0,ty0=0;
+  canvas.addEventListener('touchstart',e=>{e.preventDefault();const t=e.changedTouches[0];idC=t.identifier;px=t.clientX;py=t.clientY;
+    // v32 : double toucher sur l'écran = entrer / sortir de la visée (zoom)
+    const n=performance.now();if(etat==='jeu'&&!auto&&n-tap0<320&&Math.hypot(t.clientX-tx0,t.clientY-ty0)<60){tap0=0;basculerVisee()}else{tap0=n;tx0=t.clientX;ty0=t.clientY}},{passive:false});
+  canvas.addEventListener('touchmove',e=>{e.preventDefault();for(const t of e.changedTouches)if(t.identifier===idC){sourisT=1.5;const kv=kVis();lacet-=(t.clientX-px)*.006*kv;tangage=clamp(tangage+(t.clientY-py)*.005*kv,-.25,1.3);px=t.clientX;py=t.clientY}},{passive:false});
   $('bSaut').addEventListener('touchstart',e=>{e.preventDefault();saut=true},{passive:false});
   $('bCourse').addEventListener('click',e=>{course=!course;e.currentTarget.classList.toggle('on',course)});
   // en multi-touch le navigateur ne génère pas de « click » : on déclenche le bouton dès le touchstart
@@ -5953,7 +5961,7 @@ const HEURE0=.16;
 let etat='menu',temps=0,arrets=0,nbPrises=0,vigilance=0,heure=HEURE0,derniere=null,toastT=0,camOk=false;
 function dire(t,rouge=false,duree=2.6){const e=$('toast');e.textContent=t;e.className='vu'+(rouge?' rouge':'');toastT=duree}
 function auDepart(){J.x=reprise.x;J.z=reprise.z;J.y=reprise.y;J.vx=J.vz=J.vy=0;J.souffle=100;J.grimpe=false;J.air=0;camOk=false}
-function placerJoueur(){if(joueur){joueur.g.position.set(J.x,J.y,J.z);joueur.g.rotation.y=J.ang}}
+function placerJoueur(){if(joueur){if(auto&&auto.deux&&joueur.os&&joueur.m&&!auto.detruit){poseAssis(auto,auto.ph||0);return}joueur.g.position.set(J.x,J.y,J.z);joueur.g.rotation.y=J.ang}}
 function nouvelle(sv){temps=sv?sv.temps||0:0;arrets=sv?sv.arrets||0:0;nbPrises=0;nbPayees=0;vigilance=0;heure=HEURE0;derniere=null;etape=sv?sv.etape:0;J.para=false;parachute.visible=false;reprise=sv?sv.reprise:repriseDef;
   for(const b of balises){b.prise=false;b.o.visible=b.ray.visible=true}
   for(const s of soldats){s.etat='ronde';s.x=rue(s.de.i);s.z=rue(s.de.j)}
@@ -6471,7 +6479,9 @@ function posePoing(a,ang,k,cote,fort){if(!a.os||k<.02)return;a.g.updateMatrixWor
   viser(osDe(a,n+'Arm'),osDe(a,n+'ForeArm'),dA,k);viser(osDe(a,n+'ForeArm'),osDe(a,n+'Hand'),dA,k)}
 function poseGarde(a,ang,haut){if(!a.os)return;a.g.updateMatrixWorld(true);const fx=Math.sin(ang),fz=Math.cos(ang);for(const[n,s]of[['Left',1],['Right',-1]]){dA.set(fx*.8+fz*s*.25,haut?.9:-.35,fz*.8-fx*s*.25).normalize();dB.set(fx*.35-fz*s*.12,1,fz*.35+fx*s*.12).normalize();
   viser(osDe(a,n+'Arm'),osDe(a,n+'ForeArm'),dA,1);viser(osDe(a,n+'ForeArm'),osDe(a,n+'Hand'),dB,1)}}
-function signaler(g,x,z){rech.pts=Math.min(10,rech.pts+g);const n=Math.min(5,Math.ceil(rech.pts/2));rech.x=x;rech.z=z;rech.vuT=0;
+// pendant une mission (principale ou annexe), la police ne s'en mêle que si l'étape demande de la semer
+function policeCalme(){return !!((typeof mission!=='undefined'&&mission&&!(mission.st&&mission.st.E&&mission.st.E.t==='semer'))||(typeof annexe!=='undefined'&&annexe))}
+function signaler(g,x,z){if(policeCalme())return;rech.pts=Math.min(10,rech.pts+g);const n=Math.min(5,Math.ceil(rech.pts/2));rech.x=x;rech.z=z;rech.vuT=0;
   if(n>rech.niv){rech.niv=n;dire('Signalement à la police · recherche niveau '+n+' / 5',true,3.2);bip(620,.18,'square',.06);setTimeout(()=>bip(470,.25,'square',.06),180)}}
 function temoins(x,z,sauf){let n=0;for(const p of passants){if(p===sauf||p.chef||!p.m.visible||p.eP==='ko')continue;if(Math.hypot(p.m.position.x-x,p.m.position.z-z)<13)n++}return n}
 function crime(g,x,z,sauf){ // un délit n'est connu de la police que s'il est vu : par un agent, une patrouille, ou par un témoin qui appelle
@@ -6643,11 +6653,11 @@ function hostile(p){return p.camp&&p.etat!=='garde'&&p.etat!=='retour'||agents.i
 function toucher(h,dg,parJoueur){const p=h.q;if(parJoueur&&h.k==='perso')progresser('tir',.35);
   if(h.k==='perso'){if(p.camp){degatsEnnemi(p,dg,parJoueur);return}
     if(p.extra){if(parJoueur)p.coupJ=true;p.pv=(p.pv===undefined?60:p.pv)-dg;if(p.pv<=0){p.mort=true;p.m.rotation.x=-PI/2;p.m.position.y=.3;if(p.fn)p.fn(p)}return}
-    if(agents.includes(p)){p.pv-=dg;p.choc=.2;if(p.pv<=0){p.ko=80;p.mort=true;stats.ko++}if(parJoueur){rech.pts=Math.max(rech.pts,9);signaler(2,J.x,J.z)}return}
+    if(agents.includes(p)){p.pv-=dg;p.choc=.2;if(p.pv<=0){p.ko=80;p.mort=true;stats.ko++}if(parJoueur&&!policeCalme()){rech.pts=Math.max(rech.pts,9);signaler(2,J.x,J.z)}return}
     if(soldats.includes(p)){p.pv=(p.pv===undefined?75:p.pv)-dg;p.choc=.28;if(p.circuit||p.etat){p.etat='chasse';p.perdu=0}if(p.pv<=0){p.ko=40;p.pv=75;stats.ko++}if(parJoueur)signaler(4,J.x,J.z);return}
     // passant ordinaire : blessé ou tué, une ambulance viendra
     p.pv=(p.pv===undefined?40:p.pv)-dg;p.choc=.3;if(p.pv<=0){if(p.eP!=='ko')assommer(p,600);p.eP='ko';p.tP=600;p.mort=true;p.secours=1}else{if(!p.eP||p.eP==='retour')reagir(p,'fuite',12)}
-    if(parJoueur){rech.pts=Math.max(rech.pts,7);signaler(1,J.x,J.z);for(const o of passants)if(o!==p&&!o.chef&&o.m.visible&&!o.eP&&Math.hypot(o.m.position.x-p.m.position.x,o.m.position.z-p.m.position.z)<25)reagir(o,'fuite',9)}return}
+    if(parJoueur){if(!policeCalme()){rech.pts=Math.max(rech.pts,7);signaler(1,J.x,J.z)}for(const o of passants)if(o!==p&&!o.chef&&o.m.visible&&!o.eP&&Math.hypot(o.m.position.x-p.m.position.x,o.m.position.z-p.m.position.z)<25)reagir(o,'fuite',9)}return}
   if(h.k==='auto'){degatsVehicule(p,1);if(parJoueur&&!mission&&p.etat==='ia'&&Math.random()<.4)crime(2,J.x,J.z)}
   if(h.k==='obj'){p.pv-=dg;if(p.pv<=0&&p.fn)p.fn(p)}}
 function degatsEnnemi(e,dg,parJoueur){if(e.mort)return;e.pv-=dg;e.choc=.25;if(e.etat!=='combat'){e.etat='combat';alerterGroupe(e)}
@@ -6730,7 +6740,7 @@ function tirPNJ(sx,sy,sz,A,d,precis){ // un PNJ tire sur Calvine : probabilité 
   const vit=Math.hypot(J.vx,J.vz),p=clamp((.62-d/(A.port*1.25)-(vit>5?.2:vit>2?.08:0)-(J.discret?.06:0)+(A.plombs&&d<9?.25:0))*precis,.05,.85);
   const tx=J.x+(Math.random()-.5)*(Math.random()<p?.2:3),ty=J.y+1.1+(Math.random()-.5)*.8,tz=J.z+(Math.random()-.5)*(Math.random()<p?.2:3);
   tracante(sx,sy,sz,tx,ty,tz);effet(LUEUR_TIR,sx,sy,sz,.7,.05,0,true);detonation(A.son[0],A.son[1]*3,.16,sx,sz);
-  if(Math.random()<p*(mission?.7:1)){if(auto&&!auto.mer){degatsVehicule(auto,mission?.6:1);if(Math.random()<.12)blesser(4,true)}else blesser(A.dg*(A.plombs?.45:.32)*.5*(mission?.6:1),true)}}
+  if(Math.random()<p*(mission?.85:1)){if(auto&&!auto.mer){degatsVehicule(auto,mission?.8:1);if(Math.random()<.12)blesser(4,true)}else blesser(A.dg*(A.plombs?.45:.32)*.5*(mission?.8:1),true)}}
 function majEnnemis(dt){const n=ennemis.length;for(let i=0;i<n;i++){const e=ennemis[i];if(!e.actif)continue;
   if(e.mort){e.tm-=dt;e.m.rotation.x=lerp(e.m.rotation.x,-PI/2,Math.min(1,dt*6));e.m.position.set(e.x,e.y+.28,e.z);if(e.arme3)e.arme3.visible=false;vivre(e,dt,'repos',0);if(e.tm<=0&&Math.hypot(e.x-J.x,e.z-J.z)>40)retirerEnnemi(e);continue}
   if(e.choc>0)e.choc-=dt;if((e.dg=(e.dg||0)+1)%20===0)degager(e);const dx=J.x-e.x,dz=J.z-e.z,d=Math.hypot(dx,dz)||1,A=ARMES[e.arme]||ARMES.pistolet;let v=0,mode='repos',pitch=0;
@@ -6787,13 +6797,16 @@ function majSecours(dt){for(const c of autos){if(c.type!=='ambulance'||c===auto|
 function majArmes(dt){if(arsenal.cd>0)arsenal.cd-=dt;{const k0=arsenal.act;if(k0!=='poing'&&!ARMES[k0].melee&&arsenal.poss[k0])arsenal.mun[k0]=9999}if(arsenal.rech>0){arsenal.rech-=dt;if(arsenal.rech<=0){const k=arsenal.act,A=ARMES[k],n=sport&&sport.tir?A.cap:Math.min(A.cap-(arsenal.charg[k]||0),arsenal.mun[k]||0);arsenal.charg[k]=(arsenal.charg[k]||0)+n;if(!(sport&&sport.tir))arsenal.mun[k]-=n}majArmeHud()}
   const k=arsenal.act,A=ARMES[k],tient=arme()&&!auto&&!J.nage&&!J.grimpe&&!sport;
   if(A&&A.auto&&arsenal.feu&&etat==='jeu')tirer();
-  arsenal.visee=arsenal.visee&&arme()&&!A.lance&&!auto&&!J.nage&&(!sport||sport.tir);viseT=Math.max(0,viseT-dt);const epM=epaule(),mv=etat==='jeu'&&(arsenal.visee||epM);$('mire').hidden=!mv;if(mv&&(mireT-=dt)<=0){mireT=.12;mireCible=!!aideVisee(A.port||40)}{const cn=(arsenal.visee?'vise':'')+(mv&&mireCible?' cible':'');if($('mire').className!==cn)$('mire').className=cn}
+  arsenal.visee=arsenal.visee&&arme()&&!A.lance&&!auto&&!J.nage&&(!sport||sport.tir);if(!arsenal.visee&&camera.fov!==58){camera.fov=58;camera.updateProjectionMatrix()}viseT=Math.max(0,viseT-dt);const epM=epaule(),mv=etat==='jeu'&&(arsenal.visee||epM);$('mire').hidden=!mv;if(mv&&(mireT-=dt)<=0){mireT=.12;mireCible=!!aideVisee(A.port||40)}{const cn=(arsenal.visee?'vise':'')+(mv&&mireCible?' cible':'');if($('mire').className!==cn)$('mire').className=cn}
   if(joueur&&joueur.os){if(tient&&!A.lance){let p=0;if(arsenal.visee||epM||viseT>0){camera.getWorldDirection(cDir);p=Math.asin(clamp(cDir.y,-1,1))}const deux=k!=='pistolet';poseTir(joueur,J.ang,p,deux);for(const q of ORDRE)if(q!=='poing'&&q!==k)ARMESV[q].visible=false;porterArme(joueur,k,J.ang,p,ARMESV[k])}
     else{for(const q of ORDRE)if(q!=='poing')ARMESV[q].visible=sport&&sport.tir&&q==='pistolet'?ARMESV[q].visible:false;
       if(A&&A.melee&&!auto&&!J.nage&&!J.grimpe&&!sport){const os=osDe(joueur,'RightHand'),o=ARMESV[k];if(os&&o){joueur.g.updateMatrixWorld(true);os.getWorldPosition(o.position);os.getWorldQuaternion(o.quaternion);o.visible=true}}}}
   bandeMenace=majGangs(dt);majGrenades(dt);majEnnemis(dt);majFeux(dt);reparerVehicules(dt);majSecours(dt);majFX(dt);
   if(secousse>0){secousse=Math.max(0,secousse-dt*1.2);camera.position.x+=(Math.random()-.5)*secousse;camera.position.y+=(Math.random()-.5)*secousse}}
 // commandes
+// sensibilité réduite en visée : déplacements lents et précis (encore plus lents avec une lunette)
+function kVis(){if(typeof arsenal==='undefined')return 1;if(!arsenal.visee)return epaule()?.7:1;return ARMES[arsenal.act]&&ARMES[arsenal.act].zoom?.22:.4}
+function basculerVisee(){if(!arme()||ARMES[arsenal.act].lance){dire('Prenez une arme à feu (bouton Arme) pour viser.',false,2);return}arsenal.visee=!arsenal.visee;camera.fov=arsenal.visee?(ARMES[arsenal.act].zoom?22:42):58;camera.updateProjectionMatrix();dire(arsenal.visee?'Mode visée : double toucher pour revenir.':'Visée terminée.',false,1.4)}
 canvas.addEventListener('mousedown',e=>{if(document.pointerLockElement!==canvas||etat!=='jeu')return;if(!arme())return;if(e.button===2){if(!ARMES[arsenal.act].lance){arsenal.visee=true;if(ARMES[arsenal.act].zoom){camera.fov=22;camera.updateProjectionMatrix()}}}else if(e.button===0){arsenal.feu=true;tirer()}});
 addEventListener('mouseup',e=>{if(e.button===2){arsenal.visee=false;if(camera.fov!==58){camera.fov=58;camera.updateProjectionMatrix()}}if(e.button===0)arsenal.feu=false});
 canvas.addEventListener('wheel',e=>{if(etat==='jeu')cyclerArme(e.deltaY>0?1:-1)},{passive:true});
@@ -6870,7 +6883,7 @@ function majTaxi(dt){if(!taxi.on)return;if(!auto||auto.type!=='taxi'||auto.detru
 function ajouterDeuxRouesIA(){for(const[t,c]of[['moto',0xd8452e],['scooter',0xf7d038],['velo',0x1f9d55],['moto',0x2a2c30],['velo',0x3a75c4],['scooter',0xe07b39],['moto',0xf2efe6]]){
   fabriquerDeuxRoues(t,c,0,0);const a=autos[autos.length-1];a.fixe=false;a.etat='ia';a.de=null;a.z=1e6;a.voie=5.4;a.pilote=creer?creer(choix(['h','h','v','f']),{coiffe:t==='velo'?undefined:'casquette',cc:0x111111}):null;a.ph=0}}
 function majPilotes(dt){for(const c of autos){if(!c.pilote||c.fixe)continue;const p=c.pilote,vis=c.g.visible&&c.etat!=='joueur'&&!c.detruit&&Math.hypot(c.x-camera.position.x,c.z-camera.position.z)<90;p.g.visible=vis;if(!vis)continue;
-  p.g.position.set(c.x,(c.y||0)+c.selle-.95,c.z);p.g.rotation.set(0,c.ang,c.pench||0);c.ph+=dt*Math.abs(c.v)*1.6;p.maj(dt,'repos',0);
+  c.ph+=dt*Math.abs(c.v)*1.6;p.maj(dt,'repos',0);if(p.os){poseDeuxRoues(p,n=>osDe(p,n),c,c.ph);continue}p.g.position.set(c.x,(c.y||0)+c.selle-.95,c.z);p.g.rotation.set(0,c.ang,c.pench||0);
   if(p.os){p.m.rotation.x=c.type==='moto'?.3:.16;p.g.updateMatrixWorld(true);const fx=Math.sin(c.ang),fz=Math.cos(c.ang),rx=fz,rz=-fx,D=(v,s,up,f)=>v.set(rx*s+fx*f,up,rz*s+fz*f).normalize(),ped=c.type==='velo'?1:0;
     for(const[n,s,d]of[['Left',1,0],['Right',-1,PI]]){const q=Math.sin(c.ph+d)*.4*ped;viser(osDe(p,n+'UpLeg'),osDe(p,n+'Leg'),D(dA,s*.24,-.5+q,1),1);viser(osDe(p,n+'Leg'),osDe(p,n+'Foot'),D(dB,s*.04,-1,-.2-q*.4),1);viser(osDe(p,n+'Arm'),osDe(p,n+'ForeArm'),D(dA,s*.34,-.62,1),1);viser(osDe(p,n+'ForeArm'),osDe(p,n+'Hand'),D(dB,-s*.12,-.12,1),1)}}}}
 // menu de choix générique (gares, missions, décisions)
@@ -6978,7 +6991,7 @@ const ETP={
       if(E.fuite&&v.some(e=>e.cible&&Math.hypot(e.x-E.fuite.x,e.z-E.fuite.z)<4))return'La cible s\'est enfuie.'}},
   vagues:{debut(st,E){st.v=0;st.g=spawnGroupe(E.vagues[0],'v'+mission.k);for(const e of st.g)e.etat='combat';if(E.allie){st.a=pnj(E.allie.nom,E.allie.g,E.allie.o,E.allie.p);if(st.a){st.a.pv=E.allie.pv||100;st.a.pvMax=st.a.pv;st.a.fixe=true}}},
     maj(st,E,dt){if(st.a){for(const e of st.g)if(e.actif&&!e.mort&&Math.hypot(e.x-st.a.x,e.z-st.a.z)<26)st.a.pv-=dt*(E.allie.dps||1.6);if(st.a.pv<=0||st.a.mort)return E.allie.nom+' a été tué.';$('jauge').hidden=false;$('jauge').firstElementChild.style.width=Math.max(0,st.a.pv/st.a.pvMax*100)+'%'}
-      if(proches2(st.g).length)return;st.pause=(st.pause||0)+dt;if(st.pause<2)return;st.pause=0;st.v++;if(st.v>=Math.min(E.vagues.length,2))return true;dire('Nouvelle vague : '+(st.v+1)+' / '+Math.min(E.vagues.length,2),true,2.5);st.g=spawnGroupe(E.vagues[st.v],'v'+mission.k+st.v);for(const e of st.g)e.etat='combat'}},
+      if(proches2(st.g).length)return;st.pause=(st.pause||0)+dt;if(st.pause<2)return;st.pause=0;st.v++;if(st.v>=Math.min(E.vagues.length,3))return true;dire('Nouvelle vague : '+(st.v+1)+' / '+Math.min(E.vagues.length,3),true,2.5);st.g=spawnGroupe(E.vagues[st.v],'v'+mission.k+st.v);for(const e of st.g)e.etat='combat'}},
   poursuite:{debut(st,E){const V=E.veh,c=prendreAuto(V.type||'berline',V.p,V.ang||0);st.c=c;if(!c)return;c.fuyard=true;c.stopDg=E.but==='arreter'?(E.dg||4):99;marqueurs.push(c);st.loin=0;st.cd=2;
       if(E.but==='detruire'){c.dg=Math.max(c.dg||0,2);const A=ARMES[arsenal.act];if(!arme()||A.lance){const k=ORDRE.find(k=>k!=='poing'&&arsenal.poss[k]&&!ARMES[k].lance&&((arsenal.mun[k]||0)+(arsenal.charg[k]||0))>0);if(k)choisirArme(k);else{donnerArme('pistolet',48);choisirArme('pistolet')}}
         if(typeof modeTactile==='function')modeTactile();setTimeout(()=>dire('Tirez sur le SUV depuis votre voiture : bouton Tirer (clic gauche ou J, □ à la manette). La visée est automatique.',false,6),400)}},
@@ -7042,7 +7055,7 @@ const ETP={
   attendre:{maj(st,E){return st.t>(E.s||3)}},
   argent:{maj(st,E){if(argent>=E.somme){argent-=E.somme;majArgent();return true}if(toastT<=0&&st.t%6<.02)dire('Il vous faut '+fcfa(E.somme)+' pour continuer (missions, taxi, contrats).',true,3)}}};
 function majMissionH(dt){if(!mission||!mission.st||etat!=='jeu')return;const st=mission.st,E=st.E;st.t+=dt;if(mission.u!==undefined)mission.u=0;
-  if(E.temps&&!['fuir','stand'].includes(E.t)){const r=E.temps*1.6-st.t;if(r<=0){echecMission(E.tempsTxt||'Temps écoulé.');return}}
+  if(E.temps&&!['fuir','stand'].includes(E.t)){const r=E.temps*1.3-st.t;if(r<=0){echecMission(E.tempsTxt||'Temps écoulé.');return}}
   const f=ETP[E.t];if(!f){etapeOK();return}const r=f.maj(st,E,dt);if(r===true)etapeOK();else if(typeof r==='string')echecMission(r)}
 function texteMission(){if(!mission||!mission.st)return'';const st=mission.st,E=st.E,c=gpsCible;let t=E.txt||mission.def.titre;if(c&&E.t!=='stand')t+=' · '+Math.round(Math.hypot(c.x-J.x,c.z-J.z))+' m';if(E.temps)t+=' · '+Math.max(0,Math.ceil(E.temps-st.t))+' s';if(E.t==='cercles')t+=' · cercle '+(st.i+1)+' / '+E.anneaux.length;if(E.t==='course')t+=' · balise '+(st.cp+1)+' / '+st.tot;if(E.t==='stand')t+=' · '+st.touche+' touchées · '+Math.ceil(st.fin)+' s';return t}
 // téléphone
@@ -7081,7 +7094,7 @@ function majActivites(){for(const a of ACTIVITES){const d=Math.hypot(a.don.p.x-J
 const SIGNE_A=(()=>{const[c,g]=toile(64,96);g.fillStyle='#f7d038';g.strokeStyle='#1b1a10';g.lineWidth=6;g.font='bold 80px sans-serif';g.textAlign='center';g.textBaseline='middle';g.strokeText('★',32,50);g.fillText('★',32,50);return new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,fog:false})})();
 /* ---------- les trois grandes histoires après le retour du réseau ---------- */
 // aides de placement : carrefours C_(gi,gj), centres de lots Lt, trottoirs Tr ; groupes d'ennemis
-const Gp=(c,n,arme,tenue,o={})=>Array.from({length:n>1?Math.max(1,Math.round(n*.65)):n},(_,k)=>Object.assign({p:{x:c.x+Math.cos(k*2.4)*(2.5+k*.9),z:c.z+Math.sin(k*2.4)*(2.5+k*.9)},arme:Array.isArray(arme)?arme[k%arme.length]:arme,tenue,pv:45},o)); // v28 : groupes réduits d'un tiers, ennemis moins résistants
+const Gp=(c,n,arme,tenue,o={})=>Array.from({length:n>1?Math.max(2,Math.round(n*.8)):n},(_,k)=>Object.assign({p:{x:c.x+Math.cos(k*2.4)*(2.5+k*.9),z:c.z+Math.sin(k*2.4)*(2.5+k*.9)},arme:Array.isArray(arme)?arme[k%arme.length]:arme,tenue,pv:52},o)); // v32 : difficulté intermédiaire (groupes réduits d'un cinquième)
 const Cb=(c,o={})=>Object.assign({p:c,arme:'pistolet',tenue:'costume',pv:90,cible:true},o);
 const MAYA={nom:'Maya',g:'v',o:{coiffe:'foulard',cc:0xe07b39}},KEVIN={nom:'Kévin',g:'h',o:{coiffe:'casquette',cc:0x3a75c4}},JUNIOR={nom:'Junior',g:'h',o:{coiffe:'casquette',cc:0xd8452e}},
   AICHA={nom:'Aïcha',g:'v',o:{coiffe:'hijab',cc:0xf2efe6}},MAVO={nom:'Capitaine Mavoungou',g:'c',o:{}},FANT={nom:'Le Fantôme',g:'c',o:{coiffe:'casquette',cc:0x111111}},PAPA={nom:'Papa Ndong',g:'c',o:{coiffe:'kufi',cc:0xf2efe6}};
@@ -7520,6 +7533,7 @@ function appliquer(sv){argent=sv.argent||0;faites=sv.faites||{};if(sv.pos){nbPri
 function ficheSv(d){return new Date(d.date).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})+' · '+(d.lieu||'Mbolo')+' · '+fmt(d.temps||0)+' de jeu · étape '+Math.min((d.etape||0)+1,ETAPES.length)+' / '+ETAPES.length+' · '+fcfa(d.argent||0)}
 const NOMSV={auto:'Sauvegarde automatique',s1:'Emplacement 1',s2:'Emplacement 2',s3:'Emplacement 3'};
 $('pause').addEventListener('click',e=>{if(e.target===$('pause')&&etat==='pause')pause(false)});
+$('tel').addEventListener('click',e=>{if(e.target===$('tel')&&etat==='tel')fermerTel()}); // v32 : toucher à côté du téléphone pour le fermer
 function pause(on){if(on){if(etat!=='jeu')return;etat='pause';ecran('menu');$('pause').hidden=false;$('tactile').hidden=true;if(document.exitPointerLock)document.exitPointerLock();for(const k in touche)touche[k]=false}
   else{if(etat!=='pause')return;etat='jeu';$('pause').hidden=true;$('tactile').hidden=!TACTILE;avant=performance.now()}}
 function fermerPanneau(){if(etat==='pause')ecran('menu');else $('pause').hidden=true}
@@ -7528,7 +7542,7 @@ function ecran(nom,arg){const R=$('pCorps');R.innerHTML='';const jeu=etat==='pau
     bouton(m,'Carte',()=>{grande=true;miniN=0;pause(false)});bouton(m,'Missions',()=>ecran('missions'));bouton(m,'Inventaire et tenue',()=>ouvrirBoutique('dressing'));bouton(m,'Statistiques',()=>ecran('stats'));bouton(m,'Comment faire ? (guide)',()=>{guideDe='menu';ecran('guide')});bouton(m,'Paramètres',()=>ecran('reglages'));bouton(m,'Débloquer Calvine (replacer dans la rue)',()=>{pause(false);debloquer(false)});bouton(m,'Signaler un problème',()=>ecran('rapport'));
     bouton(m,'Retour au menu principal',()=>{ecrire('auto');etat='menu';$('pause').hidden=true;$('hud').hidden=true;$('tactile').hidden=true;$('accueil').hidden=false;etatBouton()})}
   else if(nom==='rapport'){T('Signaler un problème');el('p',"Copiez ce rapport et envoyez-le à Claude avec quelques mots sur ce qui s'est passé.",'petit',R);
-    const txt=['Les Toits de Mbolo v31','Appareil : '+navigator.userAgent,'Écran : '+innerWidth+'×'+innerHeight+' · tactile : '+TACTILE,'Images/s : '+Math.round(ipsJ)+' · qualité : '+palier+' · images très lentes : '+lentes,
+    const txt=['Les Toits de Mbolo v33','Appareil : '+navigator.userAgent,'Écran : '+innerWidth+'×'+innerHeight+' · tactile : '+TACTILE,'Images/s : '+Math.round(ipsJ)+' · qualité : '+palier+' · images très lentes : '+lentes,
       'État : '+etat+' · véhicule : '+(auto?auto.type+' '+Math.round(Math.abs(auto.v)*3.6)+' km/h':'à pied')+' · position '+Math.round(J.x)+', '+Math.round(J.y)+', '+Math.round(J.z)+' · '+(mission?'mission '+mission.def.id:'hors mission'),
       'Radio : '+STATIONS[RADIO.st].n+' · audio : '+(audio?audio.state:'aucun'),'--- Journal ---'].concat(JOURNAL.length?JOURNAL:['(aucune erreur notée)']).join('\n');
     const ta=el('textarea',null,'',R);ta.value=txt;ta.readOnly=true;ta.style.cssText='width:100%;height:190px;font:12px/1.4 monospace;border-radius:10px;padding:8px;border:0';
@@ -7570,7 +7584,7 @@ const GUIDE=[
    +'<text x="58" y="125" fill="#f7d038" font-size="12">1 · Courir</text><text x="126" y="34" fill="#f7d038" font-size="12">2 · Sauter</text><text x="248" y="40" fill="#f7d038" font-size="12">3 · Grimper</text>'
    +'<rect x="250" y="120" width="56" height="7" rx="3" fill="#24343d"/><rect x="250" y="120" width="56" height="7" rx="3" fill="#5fc3ff"><animate attributeName="width" values="56;56;20;20;56" keyTimes="0;.62;.82;.9;1" dur="5s" repeatCount="indefinite"/></rect><text x="250" y="141" fill="#9fc4d6" font-size="9">souffle</text></svg>',
   etapes:['Déplacez Calvine avec le joystick, les touches ou le stick gauche ; orientez la caméra en glissant sur l\'écran.','Courez pour prendre de l\'élan, puis sautez juste avant le bord pour passer d\'un toit à l\'autre.','Avancez contre un mur pour l\'escalader. L\'escalade consomme le souffle (barre bleue) ; il remonte quand vous vous reposez.','Les toits sont le chemin le plus sûr : les patrouilles surveillent surtout la rue.'],
-  cmd:{tactile:'Joystick à gauche (Calvine court tout seul) · Saut · glisser l\'écran pour la caméra ; en véhicule : flèches ◀ ▶ ▲ ▼',manette:'Stick gauche (course automatique) · ✕ sauter · stick droit caméra',clavier:'ZQSD ou flèches (course automatique, Maj pour marcher) · Espace sauter · souris caméra'}},
+  cmd:{tactile:'Joystick à gauche (Calvine court tout seul) · Saut · glisser l\'écran pour la caméra · double toucher pour viser ; en véhicule : flèches ◀ ▶ ▲ ▼ · Tél. puis toucher à côté pour le refermer',manette:'Stick gauche (course automatique) · ✕ sauter · stick droit caméra',clavier:'ZQSD ou flèches (course automatique, Maj pour marcher) · Espace sauter · souris caméra'}},
  {id:'voler',ic:'💰',t:'Voler de l\'argent',r:'Par derrière, en discret',
   svg:SVG0+'<path d="M200 90 L310 38 L310 142 Z" fill="rgba(255,90,90,.16)"/><text x="268" y="94" fill="#ff8a8a" font-size="10">regard</text>'
    +'<circle cx="200" cy="90" r="13" fill="#6b8fa3"/><path d="M212 90 h10" stroke="#fff" stroke-width="3"/>'
@@ -7594,7 +7608,7 @@ const GUIDE=[
    +'<text x="12" y="22" fill="#ff8080" font-size="11" opacity="0">'+ANIM('0;0;1;1;0;0','0;.34;.36;.45;.46;1',4.5)+'2 · Le point devient rouge</text>'
    +'<text x="12" y="22" fill="#f7d038" font-size="11" opacity="0">'+ANIM('0;0;1;1;0','0;.45;.46;.95;1',4.5)+'3 · Tirez !</text></svg>',
   etapes:['Choisissez une arme. Dès que Calvine tient une arme à feu, la caméra passe au-dessus de son épaule et un point blanc apparaît au centre de l\'écran.','Ce point indique exactement où partent les balles : orientez la caméra pour le placer sur la cible.','Le point devient rouge quand il est sur une personne : c\'est le bon moment pour tirer.','Pour viser de plus près, maintenez la visée (clic droit ou L2). Le fusil de précision zoome.','Le chargeur se recharge tout seul quand il est vide. Sans munitions, passez à une armurerie.'],
-  cmd:{tactile:'Bouton Arme pour choisir · glisser l\'écran pour placer le point · bouton Tirer · en voiture : bouton Tirer',manette:'Croix ← → pour l\'arme · stick droit pour viser · □ pour tirer · L2 viser de près · R1 tirer en roulant',clavier:'X ou molette pour l\'arme · souris pour viser · clic gauche ou J pour tirer · clic droit viser de près · R recharger · G grenade'}},
+  cmd:{tactile:'Bouton Arme pour choisir · double toucher sur l\'écran pour viser de près (zoom), double toucher encore pour revenir · glisser l\'écran pour placer le point · bouton Tirer · en voiture : bouton Tirer',manette:'Croix ← → pour l\'arme · stick droit pour viser · □ pour tirer · L2 viser de près · R1 tirer en roulant',clavier:'X ou molette pour l\'arme · souris pour viser · clic gauche ou J pour tirer · clic droit viser de près · R recharger · G grenade'}},
  {id:'armes',ic:'🔫',t:'Obtenir des armes',r:'Armureries et missions',
   svg:SVG0+'<rect x="70" y="34" width="190" height="104" fill="#3b3f45"/><rect x="70" y="34" width="190" height="20" fill="#2a2d31"/><text x="165" y="49" text-anchor="middle" fill="#e07b39" font-size="12" letter-spacing="2">ARMURERIE</text>'
    +'<rect x="140" y="80" width="50" height="58" fill="#7fa9bd" opacity=".55"/><rect x="0" y="138" width="320" height="32" fill="#26323a"/>'
@@ -7805,7 +7819,8 @@ function pas(dt){
   if(etat==='jeu'){temps+=dt;majTrajet(dt);if(auto)majConduite(dt);else if(sport)majSport(dt);else if(voyage)majVoyage(dt);else{majJoueur(dt);ecarterAutos()}majTaxi(dt);majCombat(dt);majSA(dt);majMissionH(dt);majPnjs(dt);if(Math.floor(tt)!==Math.floor(tt-dt))majActivites();majSoldats(dt);majObjets(dt,tt);majAnnexe(dt);autoT+=dt;if(autoT>75&&J.sol&&!sport&&!rech.niv){autoT=0;ecrire('auto')}}
   else{if(etat==='menu')lacet+=dt*.06;if(joueur&&etat!=='teaser'){placerJoueur();joueur.maj(dt,'repos',0)}
     for(const s of soldats){s.m.position.set(s.x,0,s.z);s.m.rotation.y=s.ang;vivre(s,dt,'repos',0)}}
-  majPassants(dt);majAutos(dt);majPilotes(dt);majFlux(dt);majAsc(dt);majRames(dt);majEngins(dt);majBateaux(dt);majSports(dt);
+  majPassants(dt);majAutos(dt);majPilotes(dt);if(auto&&auto.deux&&joueur&&joueur.os&&!auto.detruit)poseAssis(auto,auto.ph||0); // pose finale, une fois la moto placée pour l'image
+  majFlux(dt);majAsc(dt);majRames(dt);majEngins(dt);majBateaux(dt);majSports(dt);
   majMonde(cine?mx:J.x,cine?mz:J.z,cine?40:5);majQuartier(dt);if(cine)majCine(dt);else majCamera(dt);ciel(dt);vagues(tt);
   if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').className=''}}
 // allège le rendu par paliers si l'affichage rame
@@ -7978,6 +7993,7 @@ function planTeaser(k){TS.k=k;TS.tk=0;const P=PLANS[k],f=$('tFlash');f.className
   const T=TS;if(T.moto)T.moto.g.visible=k===1;if(T.voit)T.voit.g.visible=false;if(T.flic)T.flic.g.visible=false;if(T.cib)T.cib.g.visible=k===4;
   if(k===3){const P=T.chP={x:1650,z:150};J.x=P.x;J.z=P.z+25;J.y=0;majMonde(J.x,J.z,8000);T.ch=[];for(let q=0;q<3;q++){const c=pnjAmb('chasseur');if(c){activerAmb(c,P.x-16,P.z,PI/2);T.ch.push(c)}}if(!FAUNE.length)FAUNE.push(fabAnimal('antilope'));T.an=FAUNE[0];Object.assign(T.an,{mort:false,actif:true});T.an.g.visible=true}
   else if(T.ch){for(const c of T.ch)libererAmb(c);T.ch=null;if(T.an){T.an.g.visible=false;T.an.actif=false}}
+  $('tFlou').hidden=true;
   if(k===5){const W=pnj(WADIAA.nom,WADIAA.g,WADIAA.o,{x:XMER+10,z:31.3},-PI/2);if(W){W.signe.visible=false;T.wad=W}}else if(T.wad){cacherPnj(T.wad);T.wad=null}
   if(k===4&&T.cib){Object.assign(T.cib,{x:506,z:466.8,y:0,ang:PI/2,detruit:false});poserAuto(T.cib)}
   bip(k===TFIN?220:140,.25,'sawtooth',.04);if(audio&&son.ok)detonation(55,.6,.35)}
@@ -8005,11 +8021,14 @@ function majTeaser(dt){const T=TS;if(!T)return;T.t+=dt;T.tk+=dt;const P=PLANS[T.
     const w=u*.15;cam.position.set(J.x-fx*(1.7-w)+rx*1.6,1.75,J.z-fz*(1.7-w)+rz*1.6);cam.lookAt(J.x+fx*7+rx*.3,1.25,J.z+fz*7+rz*.3)}
   else if(T.k===5){// Calvine et sa bien-aimée au coucher du soleil, face à l'océan
     J.x=XMER+10;J.z=30;J.y=0;J.ang=0;placerJoueur();if(joueur)joueur.maj(dt,'repos',0);if(T.wad){T.wad.m.position.set(XMER+10,appui(XMER+10,31.3,1,.3),31.3);T.wad.m.rotation.y=PI;try{vivre(T.wad,dt,'repos',0)}catch(_){}}
-    const v=Math.min(1,u/3.4);cam.position.set(XMER+15.5-v*2,1.45+v*.2,30.65+.8-v*.6);cam.lookAt(XMER+9,1.3,30.65)}
+    const v=Math.min(1,u/3.4);cam.position.set(XMER+15.5-v*2,1.45+v*.2,30.65+.8-v*.6);cam.lookAt(XMER+9,1.3,30.65);
+    // sa bien-aimée reste floutée : le mystère est gardé jusqu'à la fin du jeu
+    const fl=$('tFlou');if(T.wad){cam.updateMatrixWorld();const r=renderer.domElement.getBoundingClientRect();let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const[dx,dy,dz]of[[0,-.1,-.45],[0,1.85,-.45],[0,-.1,.45],[0,1.85,.45],[-.45,.9,0],[.45,.9,0]]){const q=new THREE.Vector3(XMER+10+dx,dy,31.3+dz).project(cam);const px=(q.x+1)/2*r.width,py=(1-q.y)/2*r.height;x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py)}
+      const w=x1-x0,h=y1-y0;Object.assign(fl.style,{left:(x0-w*.25)+'px',top:(y0-h*.06)+'px',width:(w*1.5)+'px',height:(h*1.12)+'px'});fl.hidden=false}}
   else{// titre : grue qui s'élève au-dessus de la ville, vers l'océan
     const v=Math.min(1,u/4.5),e=v*v*(3-2*v);J.x=TZ.x;J.z=TZ.z;cam.position.set(TZ.x+20-e*30,5+e*68,TZ.z+70+e*30);cam.lookAt(TZ.x-260,8+e*2,TZ.z-60)}
   try{if(T.k===0)majOiseaux(dt)}catch(_){}majFX(dt);majFeux(dt)}
-function finTeaser(){if(!TS)return;const T=TS;TS=null;$('teaser').hidden=true;heure=T.h0;J.para=false;parachute.visible=false;for(const q in ARMESV)ARMESV[q].visible=false;secousse=0;
+function finTeaser(){if(!TS)return;const T=TS;TS=null;$('teaser').hidden=true;$('tFlou').hidden=true;heure=T.h0;J.para=false;parachute.visible=false;for(const q in ARMESV)ARMESV[q].visible=false;secousse=0;
   for(const c of[T.moto,T.voit,T.flic,T.cib])if(c){c.etat='ia';c.de=null;c.z=1e6;c.g.visible=false;c.detruit=false;c.dg=0;c.feu=0;c.pench=0;c.y=0}
   if(T.avion&&T.av0){Object.assign(T.avion,T.av0,{tang:0,roul:0,v:0});poserEngin(T.avion)}if(T.wad)cacherPnj(T.wad);try{for(const c of(T.ch||[]))libererAmb(c);for(const a of FAUNE){a.g.visible=false;a.actif=false}}catch(_){}
   J.x=T.J0.x;J.y=T.J0.y;J.z=T.J0.z;J.ang=T.J0.ang;if(joueur){joueur.g.visible=true;placerJoueur()}camOk=false;if(RADIO.g&&audio)RADIO.g.gain.setTargetAtTime(0,audio.currentTime,.15);
@@ -8023,7 +8042,7 @@ const relL=[];let relCam=0;
 function hRelief(){const o=auto&&!auto.mer?auto.g:joueur&&joueur.g;return o&&o.userData.dyL!==undefined?o.userData.dyL:Hs(J.x,J.z)}
 function poserRelief(){if(relL.length||relCam)leverRelief();if(!REL.pret)return;const hj=hRelief();for(const c of autos)c.g.userData.vh=c;
   for(const o of scene.children){if(o.userData.fixe||!o.visible)continue;let dy;
-    if(o===soleil||o===soleil.target)dy=Hs(camera.position.x,camera.position.z);else if(o.isGroup&&o.position.x===0&&o.position.z===0&&o.children.length&&!o.userData.vh){for(const q of o.children){const t=Hs(q.position.x,q.position.z);if(t){q.position.y+=t;relL.push(q,t,null)}}continue}else{const t=hObjet(o.position.x,o.position.y,o.position.z),u=o.userData;dy=u.dyL=u.dyL===undefined||Math.abs(t-u.dyL)>2.5?t:u.dyL+(t-u.dyL)*.3}
+    if(o===soleil||o===soleil.target)dy=Hs(camera.position.x,camera.position.z);else if(o.isGroup&&o.position.x===0&&o.position.z===0&&o.children.length&&!o.userData.vh){for(const q of o.children){const t=Hs(q.position.x,q.position.z);if(t){q.position.y+=t;relL.push(q,t,null)}}continue}else{const t=hObjet(o.position.x,o.position.y,o.position.z),u=o.userData;dy=u.dyL=u.dyL===undefined||Math.abs(t-u.dyL)>2.5||(u.vh&&!u.vh.air||u.colle)&&o.position.y<1.5?t:u.dyL+(t-u.dyL)*.3} // v32 : véhicules au sol collés au relief sans retard (plus de roues enfoncées dans la route en pente)
     const c=o.userData.vh;let rx=null;
     if(c&&!c.air&&!c.mer&&!c.detruit){const fx=Math.sin(c.ang)*2.1,fz=Math.cos(c.ang)*2.1;if(o.rotation.order!=='YXZ')o.rotation.order='YXZ';rx=o.rotation.x;o.rotation.x=rx-Math.atan2(Hs(o.position.x+fx,o.position.z+fz)-Hs(o.position.x-fx,o.position.z-fz),4.2)}
     if(!dy&&rx===null)continue;o.position.y+=dy;relL.push(o,dy,rx)}
